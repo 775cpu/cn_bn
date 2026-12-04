@@ -48,7 +48,7 @@
     <div class="status"><i :class="{ online: connected }"></i>{{ connected ? 'LIVE' : 'CONNECTING' }}</div>
     <div class="chart-wrap" @contextmenu.prevent="onChartContextMenu">
       <div ref="chart" class="chart"></div>
-      <div class="scale-controls"><button title="Auto: 让 K 线和指标尽量铺满屏幕" :class="{ active: autoScale }" @click="toggleAutoScale">A</button><button title="锁定价格尺度" :class="{ active: scaleLocked }" @click="toggleScaleLock">L</button></div>
+      <div class="scale-controls"><button title="Auto: 让 K 线和指标尽量铺满屏幕" :class="{ active: autoScale }" @click="toggleAutoScale">A</button><button title="锁定当前价格区间（点 A 恢复自动）" :class="{ active: scaleLocked }" @click="toggleScaleLock">🔒</button><button title="对数价格轴（Log）：切换线性 / 对数" :class="{ active: logScale }" @click="toggleLogScale">L</button></div>
       <div v-if="contextMenu" class="ctx-overlay" @click="closeContextMenu" @contextmenu.prevent="closeContextMenu"></div>
       <div v-if="contextMenu" class="ctx-menu" :style="{ left: contextMenu.x + 'px', top: contextMenu.y + 'px' }" @click.stop @contextmenu.prevent>
         <div class="ctx-title">{{ symbol }} · {{ interval }} · {{ contextMenu.bar.timestamp }} · {{ formatTime(contextMenu.bar.timestamp) }}</div>
@@ -86,7 +86,7 @@ export default {
     return {
       chart: null, socket: null, reconnectTimer: null, connected: false,
       symbol: window.__INITIAL_SYMBOL__ || 'BTCUSDT', interval: window.__INITIAL_INTERVAL__ || '1m', bars: [],
-      autoScale: true, scaleLocked: false, pricePrecision: 8, latency: '--', serverTime: '--', serverTimeMs: 0,
+      autoScale: true, scaleLocked: false, logScale: false, pricePrecision: 8, latency: '--', serverTime: '--', serverTimeMs: 0,
       pendingHistory: null, historyRetryTimer: null, historyRetryCount: 0, requestedHistory: new Set(), historyExhausted: false, chartGeneration: 0,
       // liveTail=true: the view follows the newest forming bar (WS appends); false: anchored to a history window (REST paging both ways)
       liveTail: true,
@@ -277,7 +277,7 @@ export default {
       const pct = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`;
       return [
         { title: 'Time', value: d.timestamp ? this.formatTime(d.timestamp) : '--' },
-        { title: 'Open', value: price(d.open) },
+        { title: 'O', value: price(d.open) },
         { title: 'High', value: price(d.high) },
         { title: 'Low', value: price(d.low) },
         { title: 'Close', value: price(d.close) },
@@ -816,10 +816,86 @@ export default {
       this.updateAxisMode();
     },
 
+    // 真正锁定：把 K 线 pane 当前的 Y 轴区间原样写回，setRange 同时会关闭自动计算，
+    // 之后的行情更新/追加历史都不会再重算价格轴，直到点 A 或再次点 L 解除。
+    lockAxisRange() {
+      const pane = (this.chart?.getAllDrawPanes?.() || []).find((item) => item.getId?.() === 'candle_pane');
+      const axis = pane?.getAxisComponent?.();
+      const range = axis?.getRange?.();
+      if (axis && typeof axis.setRange === 'function' && Number.isFinite(range?.from) && Number.isFinite(range?.to)) {
+        axis.setRange(range);
+      }
+    },
+
     toggleScaleLock() {
       this.scaleLocked = !this.scaleLocked;
-      if (this.scaleLocked) this.autoScale = false;
+      if (this.scaleLocked) {
+        this.autoScale = false;
+        this.lockAxisRange();
+      } else {
+        // 解除锁定时回到自动铺满，避免停在冻结区间上看起来“点了没反应”。
+        this.autoScale = true;
+      }
       this.log('scale-lock-click', { scaleLocked: this.scaleLocked });
+      this.updateAxisMode();
+    },
+
+    // klinecharts 9.x 的 log 轴有两个问题：对可见指标值直接取 log10（BOLL 下轨在极端行情下
+    // 为负，log10(负数)=NaN，整条价格轴失效、K 线消失）；刻度仍在真实价格空间等距生成
+    //（对数量程下会全部挤在顶部）。这里只对 K 线 pane 修正，其余面板仍走默认逻辑。
+    patchLogAxis() {
+      const pane = (this.chart?.getAllDrawPanes?.() || []).find((item) => item.getId?.() === 'candle_pane');
+      const axis = pane?.getAxisComponent?.();
+      const store = this.chart?.getChartStore?.();
+      if (!axis || !store || axis.__logPatched) return;
+      // 默认刻度在真实价格空间等距生成，对数轴上会全部挤在顶部；改为 1/2/5×10ⁿ。
+      const originalTicks = axis._calcTicks.bind(axis);
+      axis._calcTicks = () => {
+        if (axis.getType() !== 'log') return originalTicks();
+        const range = axis.getRange();
+        const from = Number(range.realFrom);
+        const to = Number(range.realTo);
+        if (!(from > 0) || !(to > 0)) return originalTicks();
+        const ticks = [];
+        for (let exp = Math.floor(Math.log10(from)); exp <= Math.ceil(Math.log10(to)); exp++) {
+          [1, 2, 5].forEach((m) => {
+            const value = m * Math.pow(10, exp);
+            if (value >= from && value <= to) ticks.push({ text: String(value), coord: 0, value: String(value) });
+          });
+        }
+        return ticks;
+      };
+      const original = axis.calcRange.bind(axis);
+      axis.calcRange = () => {
+        if (this.chart?.getStyles?.().yAxis?.type !== 'log') return original();
+        const range = this.chart.getVisibleRange();
+        const list = this.chart.getDataList();
+        const restored = [];
+        (store.getIndicatorStore?.()?.getInstances?.('candle_pane') || []).forEach((indicator) => {
+          (indicator.figures || []).forEach((figure) => {
+            const last = Math.min(Number(range.to), list.length - 1);
+            for (let i = Math.max(Number(range.from), 0); i <= last; i++) {
+              const row = indicator.result?.[i];
+              if (row && typeof row[figure.key] === 'number' && !(row[figure.key] > 0)) {
+                restored.push([row, figure.key, row[figure.key]]);
+                row[figure.key] = null;
+              }
+            }
+          });
+        });
+        try { return original(); } finally { restored.forEach(([row, key, value]) => { row[key] = value; }); }
+      };
+      axis.__logPatched = true;
+    },
+
+    toggleLogScale() {
+      this.logScale = !this.logScale;
+      // 线性 range 与对数 range 的数值含义不同，切换轴类型时先解除锁定，避免沿用旧区间。
+      if (this.scaleLocked) { this.scaleLocked = false; this.autoScale = true; }
+      // klinecharts 的 yAxis.type 仅对 K 线 pane 生效（成交量等副图仍为线性）。
+      this.patchLogAxis();
+      this.chart?.setStyles({ yAxis: { type: this.logScale ? 'log' : 'normal' } });
+      this.log('log-scale-click', { logScale: this.logScale });
       this.updateAxisMode();
     },
 
@@ -837,6 +913,8 @@ export default {
         const message = JSON.parse(event.data);
         this.log('ws-message', { type: message.type, symbol: message.symbol, interval: message.interval, bars: message.bars?.length });
         if (message.type === 'snapshot') {
+          // 全量快照（切 symbol / 周期、重连）会替换整份数据，旧的锁定区间不再适用，恢复自动铺满。
+          if (this.scaleLocked) { this.scaleLocked = false; this.autoScale = true; }
           this.symbol = message.symbol; this.interval = message.interval;
           this.pricePrecision = Number.isInteger(message.price_precision) ? message.price_precision : 8;
           this.serverTimeMs = Number(message.server_time) || this.serverTimeMs;
@@ -989,41 +1067,56 @@ export default {
         this.drilling = false;
       });
     },
-    openDrillWindow() {
-      const target = this.drillTarget;
-      if (!target) return;
-      // 1000 1s bars ending 600s after the target second: the target bar is always inside the window.
-      const endTime = target.timestamp + 600_000;
-      const expression = `chart_history(p,symbol='${this.symbol}',interval='1s',end_time=${endTime},limit=1000)`;
-      const url = `/r=${encodeURIComponent(expression)}`;
-      this.log('drill-window-request', { url, target: target.timestamp });
-      fetch(url).then((response) => response.json().then((data) => ({ response, data }))).then(({ response, data }) => {
-        if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
-        const history = (data.bars || [])
-          .map((bar) => this.toChartBar(bar))
-          .filter((bar) => Number.isFinite(bar.timestamp))
-          .sort((a, b) => a.timestamp - b.timestamp);
-        // Replace (like focusOnTime): no live snapshot tail, so right-edge paging walks newer 1s bars up to live.
-        this.bars = history;
-        this.chartGeneration += 1;
-        this.pendingHistory = null;
-        this.requestedHistory = new Set();
-        this.historyExhausted = false;
-        this.liveTail = false;
-        // Must be set BEFORE applyNewData: its edge paging callbacks fire synchronously inside the call.
-        this.locating = true;
-        this.chart.applyNewData(this.bars);
-        this.updateAxisMode();
-        this.locateAfterReady(target.timestamp);
-        this.drillTarget = null;
-        this.focusTarget = 0;
-        this.setFootLog(`已定位到 1s ${target.side === 'high' ? '最高' : '最低'}价 ${this.formatTickerPrice(target.price)} · ${this.formatTime(target.timestamp)}（服务端钻取 ${target.levels} 层，可手动右键复制分享链接）`, false);
-      }).catch((error) => {
-        console.error('[realtime-chart] drill-window-error', error);
-        this.drillTarget = null;
-        this.setFootLog('1s 定位窗口加载失败: ' + (error.message || error), true);
-      });
-    },
+	
+openDrillWindow() {
+  const target = this.drillTarget;
+  if (!target) return;
+  // 1000 1s bars ending 600s after the target second: the target bar is always inside the window.
+  const endTime = target.timestamp + 600_000;
+  const expression = `chart_history(p,symbol='${this.symbol}',interval='1s',end_time=${endTime},limit=1000)`;
+  const url = `/r=${encodeURIComponent(expression)}`;
+  this.log('drill-window-request', { url, target: target.timestamp });
+  fetch(url).then((response) => response.json().then((data) => ({ response, data }))).then(({ response, data }) => {
+    if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
+    const history = (data.bars || [])
+      .map((bar) => this.toChartBar(bar))
+      .filter((bar) => Number.isFinite(bar.timestamp))
+      .sort((a, b) => a.timestamp - b.timestamp);
+    // Replace (like focusOnTime): no live snapshot tail, so right-edge paging walks newer 1s bars up to live.
+    this.bars = history;
+    this.chartGeneration += 1;
+    this.pendingHistory = null;
+    this.requestedHistory = new Set();
+    this.historyExhausted = false;
+    this.liveTail = false;
+    // Must be set BEFORE applyNewData: its edge paging callbacks fire synchronously inside the call.
+    this.locating = true;
+    this.chart.applyNewData(this.bars);
+    this.updateAxisMode();
+    this.locateAfterReady(target.timestamp);
+    this.drillTarget = null;
+    this.focusTarget = 0;
+
+	console.log(target)
+    // 强制同步浏览器URL为精确的秒级目标时间戳
+    this.urlTime = target.timestamp;
+    history.replaceState(
+      { symbol: this.symbol, interval: this.interval, time: target.timestamp },
+      document.title,
+      this.pageUrl()
+    );
+    this.updateDocumentTitle();
+
+    this.setFootLog(`已定位到 1s ${target.side === 'high' ? '最高' : '最低'}价 ${this.formatTickerPrice(target.price)} · ${this.formatTime(target.timestamp)}（服务端钻取 ${target.levels} 层，可手动右键复制分享链接）`, false);
+  }).catch((error) => {
+    console.error('[realtime-chart] drill-window-error', error);
+    this.drillTarget = null;
+    this.setFootLog('1s 定位窗口加载失败: ' + (error.message || error), true);
+  });
+},
+	
+	
+	
     toggleFullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); },
   },
 };
