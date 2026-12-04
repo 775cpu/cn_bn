@@ -86,7 +86,7 @@ export default {
     return {
       chart: null, socket: null, reconnectTimer: null, connected: false,
       symbol: window.__INITIAL_SYMBOL__ || 'BTCUSDT', interval: window.__INITIAL_INTERVAL__ || '1m', bars: [],
-      autoScale: true, scaleLocked: false, logScale: false, pricePrecision: 8, latency: '--', serverTime: '--', serverTimeMs: 0,
+      autoScale: true, scaleLocked: false, lockSymbol: '', logScale: false, pricePrecision: 8, latency: '--', serverTime: '--', serverTimeMs: 0,
       pendingHistory: null, historyRetryTimer: null, historyRetryCount: 0, requestedHistory: new Set(), historyExhausted: false, chartGeneration: 0,
       // liveTail=true: the view follows the newest forming bar (WS appends); false: anchored to a history window (REST paging both ways)
       liveTail: true,
@@ -181,6 +181,12 @@ export default {
     this.chart.setStyles({ candle: { tooltip: { custom: (data, styles) => this.candleTooltipLegends(data, styles) } } });
     this.chart.createIndicator({ name: 'BOLL', calcParams: [21, 3] }, false, { id: 'candle_pane' });
     this.chart.createIndicator('VOL');
+    // 对数轴选择持久化：刷新页面后保持上次设置。
+    try { this.logScale = localStorage.getItem('realtime-chart:log-scale') === '1'; } catch (e) {}
+    if (this.logScale) {
+      this.patchLogAxis();
+      this.chart.setStyles({ yAxis: { type: 'log' } });
+    }
     // Track the bar under the crosshair so the right-click menu can drill into it;
     // crosshair moves also refresh the URL time anchor (debounced).
     this.chart.subscribeAction(ActionType.OnCrosshairChange, (data) => {
@@ -816,14 +822,19 @@ export default {
       this.updateAxisMode();
     },
 
+    candleAxis() {
+      const pane = (this.chart?.getAllDrawPanes?.() || []).find((item) => item.getId?.() === 'candle_pane');
+      return pane?.getAxisComponent?.();
+    },
+
     // 真正锁定：把 K 线 pane 当前的 Y 轴区间原样写回，setRange 同时会关闭自动计算，
     // 之后的行情更新/追加历史都不会再重算价格轴，直到点 A 或再次点 L 解除。
     lockAxisRange() {
-      const pane = (this.chart?.getAllDrawPanes?.() || []).find((item) => item.getId?.() === 'candle_pane');
-      const axis = pane?.getAxisComponent?.();
+      const axis = this.candleAxis();
       const range = axis?.getRange?.();
       if (axis && typeof axis.setRange === 'function' && Number.isFinite(range?.from) && Number.isFinite(range?.to)) {
         axis.setRange(range);
+        this.lockSymbol = this.symbol;
       }
     },
 
@@ -844,8 +855,7 @@ export default {
     // 为负，log10(负数)=NaN，整条价格轴失效、K 线消失）；刻度仍在真实价格空间等距生成
     //（对数量程下会全部挤在顶部）。这里只对 K 线 pane 修正，其余面板仍走默认逻辑。
     patchLogAxis() {
-      const pane = (this.chart?.getAllDrawPanes?.() || []).find((item) => item.getId?.() === 'candle_pane');
-      const axis = pane?.getAxisComponent?.();
+      const axis = this.candleAxis();
       const store = this.chart?.getChartStore?.();
       if (!axis || !store || axis.__logPatched) return;
       // 默认刻度在真实价格空间等距生成，对数轴上会全部挤在顶部；改为 1/2/5×10ⁿ。
@@ -856,6 +866,9 @@ export default {
         const from = Number(range.realFrom);
         const to = Number(range.realTo);
         if (!(from > 0) || !(to > 0)) return originalTicks();
+        // 跨度不足一个数量级时，真实价格等距刻度与对数刻度视觉几乎一致，直接沿用默认刻度；
+        // 否则 1/2/5 十进位刻度在窄区间可能一个都取不到（如 BTC 76924~80972），价格轴会变空白。
+        if (Math.log10(to / from) < 1) return originalTicks();
         const ticks = [];
         for (let exp = Math.floor(Math.log10(from)); exp <= Math.ceil(Math.log10(to)); exp++) {
           [1, 2, 5].forEach((m) => {
@@ -890,12 +903,18 @@ export default {
 
     toggleLogScale() {
       this.logScale = !this.logScale;
-      // 线性 range 与对数 range 的数值含义不同，切换轴类型时先解除锁定，避免沿用旧区间。
-      if (this.scaleLocked) { this.scaleLocked = false; this.autoScale = true; }
       // klinecharts 的 yAxis.type 仅对 K 线 pane 生效（成交量等副图仍为线性）。
       this.patchLogAxis();
       this.chart?.setStyles({ yAxis: { type: this.logScale ? 'log' : 'normal' } });
-      this.log('log-scale-click', { logScale: this.logScale });
+      // 线性 range 与对数 range 的数值含义不同：锁定时按新轴类型重算一次区间并继续锁定，
+      // 而不是解除锁定退回 A。
+      if (this.scaleLocked) {
+        const axis = this.candleAxis();
+        const range = axis?.calcRange?.();
+        if (axis && Number.isFinite(range?.from) && Number.isFinite(range?.to)) axis.setRange(range);
+      }
+      try { localStorage.setItem('realtime-chart:log-scale', this.logScale ? '1' : '0'); } catch (e) {}
+      this.log('log-scale-click', { logScale: this.logScale, scaleLocked: this.scaleLocked });
       this.updateAxisMode();
     },
 
@@ -913,8 +932,10 @@ export default {
         const message = JSON.parse(event.data);
         this.log('ws-message', { type: message.type, symbol: message.symbol, interval: message.interval, bars: message.bars?.length });
         if (message.type === 'snapshot') {
-          // 全量快照（切 symbol / 周期、重连）会替换整份数据，旧的锁定区间不再适用，恢复自动铺满。
-          if (this.scaleLocked) { this.scaleLocked = false; this.autoScale = true; }
+          // 切周期（4h -> 1d 等）保留锁定；只有换 symbol 后价格量级不同，旧区间才失去意义。
+          if (this.scaleLocked && message.symbol !== this.lockSymbol) {
+            this.scaleLocked = false; this.autoScale = true;
+          }
           this.symbol = message.symbol; this.interval = message.interval;
           this.pricePrecision = Number.isInteger(message.price_precision) ? message.price_precision : 8;
           this.serverTimeMs = Number(message.server_time) || this.serverTimeMs;

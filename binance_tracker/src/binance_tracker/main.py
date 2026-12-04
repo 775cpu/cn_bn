@@ -8,6 +8,7 @@ from .config import Settings
 from .logging_setup import setup_logging
 from .service import BinanceTracker, normalize_symbol
 import rpc
+import X  # RPC: r=X.klines(symbol='BTCUSDT')
 
 def chart_page(response, symbol=None, interval=None, time=None):
     symbol = str(symbol or next(iter(tracker.subscribed_symbols), "BTCUSDT")).upper()
@@ -218,7 +219,7 @@ async def run(args: argparse.Namespace) -> None:
     tracker.add_symbols(*settings.symbols)
     logging.getLogger("app").info("starting tracker symbols=%s", sorted(tracker.subscribed_symbols))
     #此时的 tracker._loop 还是None
-    rpc_server=__import__('rpc').start_rpc_server(port=9900, key='', globals=globals(), locals=locals(), redirect_root='/chart_page(p)', websocket_handlers={'/chart-ws': tracker.chart_websocket})
+    rpc_server=__import__('rpc').start_rpc_server(port=args.port, key='', globals=globals(), locals=locals(), redirect_root='/chart_page(p)', websocket_handlers={'/chart-ws': tracker.chart_websocket})
     
     try:
         await tracker.start()
@@ -241,6 +242,7 @@ def main() -> None:
     parser.add_argument("--ws-ip", help="仅指定 WebSocket IP")
     parser.add_argument("--insecure", action="store_true", help="指定 IP 直连时关闭 TLS 证书校验")
     parser.add_argument("--network-mode", choices=("direct", "domain", "proxy"), help="网络模式，默认读取配置")
+    parser.add_argument("--port", "-p", type=int, default=9900, help="RPC/HTTP 服务端口，默认 9900")
     asyncio.run(run(parser.parse_args()))
 
 if __name__ == "__main__":
