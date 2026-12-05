@@ -326,7 +326,7 @@ export default {
         if (!this.pendingHistory || this.pendingHistory.generation !== this.chartGeneration) return;
         const step = this.intervalStep();
         const existing = new Set(this.chart.getDataList().map((bar) => bar.timestamp));
-        const history = data.bars.map((bar) => this.toChartBar(bar)).filter((bar) => Number.isFinite(bar.timestamp) && bar.timestamp < endTime && !existing.has(bar.timestamp) && (!step || bar.timestamp % step === 0)).sort((a, b) => a.timestamp - b.timestamp);
+        const history = data.bars.map((bar) => this.toChartBar(bar)).filter((bar) => Number.isFinite(bar.timestamp) && bar.timestamp < endTime && !existing.has(bar.timestamp)).sort((a, b) => a.timestamp - b.timestamp);
         const historyEnd = history[history.length - 1]?.timestamp;
         const contiguous = !step || (historyEnd === endTime - step && history.every((bar, index) => index === 0 || bar.timestamp - history[index - 1].timestamp === step));
         if (history.length && !contiguous) {
