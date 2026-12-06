@@ -54,6 +54,7 @@ class BinanceTracker:
         self._changed = asyncio.Event()
         self._stop = asyncio.Event()
         self._tasks: list[asyncio.Task] = []
+        self._recalibrating = False
         self._client: BinanceClient | None = None
         self._symbols_lock = threading.RLock()
         self._loop: asyncio.AbstractEventLoop | None = None
@@ -499,6 +500,11 @@ class BinanceTracker:
                 self.settings.mismatch_check_seconds,
             )
             await asyncio.gather(*(self._check_mismatch_symbol(symbol) for symbol in tuple(self._symbols)))
+            for symbol in tuple(self._symbols):
+                book = self.books.get(symbol)
+                if book is not None and book.dropped_trades:
+                    app_log.warning("dropped %d out-of-order trades symbol=%s", book.dropped_trades, symbol)
+                    book.dropped_trades = 0
             await self._refresh_ticker24h()
             app_log.info("periodic calibration completed elapsed_seconds=%.1f", time.monotonic() - started)
             try:
@@ -507,14 +513,50 @@ class BinanceTracker:
                 pass
 
     async def _clock_loop(self) -> None:
+        last_tick = time.monotonic()
         while not self._stop.is_set():
+            tick = time.monotonic()
+            tick_gap_seconds = tick - last_tick
+            last_tick = tick
             now_ms = int(time.time() * 1000)
+            # 单次 tick 间隔异常大 => 进程/系统被挂起（睡眠、虚拟机暂停等）
+            suspended = tick_gap_seconds > 10.0
+            stale_symbols: list[str] = []
             for symbol in tuple(self._symbols):
-                self.books[symbol].advance(now_ms)
+                book = self.books.get(symbol)
+                if book is None:
+                    continue
+                if suspended:
+                    # 挂起期间缺失的行情不可能补齐：不要按旧价格伪造 K 线，交给 REST 校准
+                    book.stale = True
+                elif book.advance(now_ms):
+                    book.stale = True
+                if book.stale:
+                    stale_symbols.append(symbol)
+            if stale_symbols and not self._recalibrating:
+                self._recalibrating = True
+                app_log.warning(
+                    "time gap detected tick_seconds=%.1f; skipping synthetic bars, reconnecting and recalibrating symbols=%s",
+                    tick_gap_seconds, sorted(stale_symbols),
+                )
+                self._changed.set()
+                asyncio.create_task(self._force_recalibrate(tuple(stale_symbols)))
             try:
                 await asyncio.wait_for(self._stop.wait(), 1)
             except asyncio.TimeoutError:
                 pass
+
+    async def _force_recalibrate(self, symbols: tuple[str, ...]) -> None:
+        try:
+            await asyncio.gather(*(self._check_mismatch_symbol(symbol) for symbol in symbols))
+        except Exception:
+            error_log.exception("forced recalibration after time gap failed symbols=%s", sorted(symbols))
+        finally:
+            for symbol in symbols:
+                book = self.books.get(symbol)
+                if book is not None:
+                    book.stale = False
+            self._recalibrating = False
 
     async def _ip_selection_loop(self) -> None:
         while not self._stop.is_set():
