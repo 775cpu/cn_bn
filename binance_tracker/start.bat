@@ -7,6 +7,9 @@ set "PY_PATH=C:\QGB\miniforge3\python.exe"
 if not exist "%PY_PATH%" set "PY_PATH=python"
 
 set "PYTHONPATH=%~dp0src;%PYTHONPATH%"
+:run
 "%PY_PATH%" -m binance_tracker.main --network-mode direct %*
 
 pause
+
+goto run

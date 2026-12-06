@@ -10,7 +10,7 @@ INTERVAL_MS = {"1s": 1_000, "1m": 60_000, "3m": 180_000, "5m": 300_000, "15m": 9
 class Settings:
     symbols: tuple[str, ...] = ("BTCUSDT",)
     rest_url: str = field(default_factory=lambda: os.getenv("BINANCE_REST_URL", "https://api.binance.com"))
-    ws_url: str = field(default_factory=lambda: os.getenv("BINANCE_WS_URL", "wss://stream.binance.com:9443/stream"))
+    ws_url: str = field(default_factory=lambda: os.getenv("BINANCE_WS_URL", "wss://data-stream.binance.vision/stream"))
     http_proxy: str | None = field(default_factory=lambda: os.getenv("BINANCE_HTTP_PROXY"))
     ws_proxy: str | None = field(default_factory=lambda: os.getenv("BINANCE_WS_PROXY"))
     direct_ip: str | None = field(default_factory=lambda: os.getenv("BINANCE_DIRECT_IP"))

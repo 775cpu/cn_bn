@@ -31,6 +31,7 @@ _PROJECT_DIR = Path(__file__).resolve().parents[1]
 _CONFIG_PATH = _PROJECT_DIR / "config.py"
 HISTORY_CACHE = _PROJECT_DIR / "C_history.json"
 CMC_JSON = _PROJECT_DIR / "C_cmc.json"
+COIN_MAP = _PROJECT_DIR / "C_map.json"
 CMC_LISTINGS_URL = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest"
 
 EXCHANGE = {
@@ -56,6 +57,9 @@ CMC_FIELDS = (
 	"percent_change_60d", "percent_change_90d", "market_cap",
 	"market_cap_dominance", "fully_diluted_market_cap", "last_updated",
 	"tvl", "tvl_ratio",
+	"token_market_cap", "token_fully_diluted_market_cap",
+	"token_circulating_supply", "token_total_supply",
+	"token_price", "token_market_cap_source",
 )
 
 # 聚合 JSON 里额外携带的市值来源/底层资产字段
@@ -65,7 +69,7 @@ EXTRA_FIELDS = (
 	"underlying_currency", "underlying_shares",
 	"market_cap_local", "market_cap_currency",
 	"metal", "above_ground_tonnes", "above_ground_oz",
-	"metal_price_usd_oz", "market_cap_note",
+	"metal_price_usd_oz", "market_cap_note", "market_cap_basis",
 )
 
 _ip_lock = threading.Lock()
@@ -407,11 +411,64 @@ def _flatten_cmc(d):
 	return r
 
 
+_BSTOCK_ALIAS = {"BRKBB": "BRKB"}
+_BSTOCK_COPY = (
+	"market_cap", "market_cap_local", "market_cap_currency", "market_cap_source",
+	"market_cap_type", "underlying_type", "underlying_symbol", "underlying_name",
+	"underlying_price", "underlying_currency", "underlying_shares",
+)
+
+
+def _normalize_bstock(data):
+	"""bStocks 代币（如 DELLB/NVDAB）的 CMC 市值只是代币自身供应量，不是公司市值。
+
+	回填为底层股票/ETF 的市值；底层数据缺失时保持原样。
+	"""
+	for k, v in data.items():
+		if "Tokenized bStocks" not in (v.get("name") or ""):
+			continue
+		price = v.get("price")
+		circ = v.get("circulating_supply")
+		if price and circ and v.get("token_market_cap") is None:
+			v["token_market_cap"] = round(price * circ, 2)
+			v["token_circulating_supply"] = circ
+			v["token_total_supply"] = v.get("total_supply")
+			v["token_price"] = price
+			v["token_market_cap_source"] = "cmc"
+			if v.get("fully_diluted_market_cap") is not None:
+				v["token_fully_diluted_market_cap"] = v["fully_diluted_market_cap"]
+		if v.get("market_cap_source") in ("yahoo", "calculated") and (v.get("market_cap") or 0) > 0:
+			continue
+		src = _BSTOCK_ALIAS.get(k) or (k[:-1] if k.endswith("B") else None)
+		s = data.get(src) if src else None
+		if not s or s.get("market_cap_source") not in ("yahoo", "calculated") or not (s.get("market_cap") or 0) > 0:
+			continue
+		for f in _BSTOCK_COPY:
+			if f in s:
+				v[f] = s[f]
+		v["market_cap_basis"] = "underlying_company"
+	return data
+
+
+def _coin_map():
+	"""维护的币种映射：base -> 统一币种键。
+
+	用于把现货代币（如 SPCXB）和同名 TradFi 合约（如 SPCX）归到同一行。
+	"""
+	if "_map" not in _cmc_cache:
+		try:
+			with open(COIN_MAP, "r", encoding="utf-8") as f:
+				_cmc_cache["_map"] = json.load(f).get("base_to_coin") or {}
+		except Exception:
+			_cmc_cache["_map"] = {}
+	return _cmc_cache["_map"]
+
+
 def _cmc_file_load():
 	if "_file" not in _cmc_cache:
 		try:
 			with open(CMC_JSON, "r", encoding="utf-8") as f:
-				_cmc_cache["_file"] = json.load(f)
+				_cmc_cache["_file"] = _normalize_bstock(json.load(f))
 		except Exception:
 			_cmc_cache["_file"] = {}
 	return _cmc_cache["_file"]
@@ -697,15 +754,34 @@ def get_coin_dict(client=None, use_cmc=True, history="cache", source="auto", fla
 		fut_by_base.setdefault(d["base"], []).append(d)
 
 	bases = sorted(set(spot_by_base) | set(fut_by_base))
+	# TradFi 合约（股票/商品/FX）的 base 与加密 base 在 Binance 上互不重叠，
+	# 但加密 base 去掉 1000 前缀后可能撞上股票名（如 1000CAT vs CAT）。
+	tradifi_bases = set()
+	for b, infos in fut_by_base.items():
+		for x in infos:
+			if (x.get("underlyingType") or "COIN") != "COIN":
+				tradifi_bases.add(b)
+				break
+	crypto_bases = set(bases) - tradifi_bases
 	dss = _cmc_snapshot(set(b.upper() for b in bases)) if use_cmc else {}
+	cmap = _coin_map() if use_cmc else {}
 
 	coins = {}
 	key_slug = {}
 	for base in bases:
 		cmc = dss.get(base.upper())
-		key = ((cmc or {}).get("symbol") or "").upper() or _normalize_base(base, bases)
+		canonical = cmap.get(base)
+		if canonical:
+			key = canonical
+			cmc = dss.get(canonical.upper()) or dss.get(base.upper())
+		elif base in tradifi_bases:
+			key = base
+		else:
+			key = ((cmc or {}).get("symbol") or "").upper() or _normalize_base(base, crypto_bases)
+			if key in tradifi_bases:
+				key = base
 		slug = (cmc or {}).get("slug")
-		if key in key_slug and slug and key_slug[key] and key_slug[key] != slug:
+		if not canonical and key in key_slug and slug and key_slug[key] and key_slug[key] != slug:
 			key = base
 		key_slug.setdefault(key, slug)
 
@@ -720,6 +796,8 @@ def get_coin_dict(client=None, use_cmc=True, history="cache", source="auto", fla
 
 	cache = _history_cache_load() if history in (True, "cache") else {}
 	for c in coins.values():
+		if c.get("market_cap_basis") == "underlying_company" and c.get("underlying_name"):
+			c["name"] = c["underlying_name"]
 		spot = c.get("spot") or {}
 		fut = c.get("futures") or {}
 		if spot:
@@ -758,9 +836,21 @@ def get_coin_dict(client=None, use_cmc=True, history="cache", source="auto", fla
 
 
 def get_coin(coin, client=None, use_cmc=True, history="cache", source="auto", flat=True):
-	"""只取一个 coin，避免 RPC 返回大对象。"""
-	return get_coin_dict(client=client, use_cmc=use_cmc, history=history,
-		source=source, flat=flat).get(str(coin).upper())
+	"""只取一个 coin，避免 RPC 返回大对象。
+
+	支持映射表里的任一名，例如 SPCX / SPCXUSDT / SPCXB 都能取到同一行。
+	"""
+	key = str(coin).strip().upper()
+	if key.endswith("USDT"):
+		key = key[:-4]
+	d = get_coin_dict(client=client, use_cmc=use_cmc, history=history,
+		source=source, flat=flat)
+	if key in d:
+		return d[key]
+	canonical = _coin_map().get(key)
+	if canonical and canonical in d:
+		return d[canonical]
+	return None
 
 
 def _norm_stock_code(code):

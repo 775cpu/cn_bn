@@ -1,0 +1,3361 @@
+{
+ "base_to_coin": {
+  "AAOI": "AAOIB",
+  "AAOIB": "AAOIB",
+  "AAPL": "AAPLB",
+  "AAPLB": "AAPLB",
+  "ABBV": "ABBV",
+  "ACN": "ACN",
+  "ADBE": "ADBEB",
+  "ADBEB": "ADBEB",
+  "AGPU": "AGPUB",
+  "AGPUB": "AGPUB",
+  "AKAM": "AKAM",
+  "ALAB": "ALABB",
+  "ALABB": "ALABB",
+  "AMAT": "AMATB",
+  "AMATB": "AMATB",
+  "AMC": "AMCB",
+  "AMCB": "AMCB",
+  "AMD": "AMDB",
+  "AMDB": "AMDB",
+  "AMDL": "AMDL",
+  "AMGN": "AMGN",
+  "AMZN": "AMZNB",
+  "AMZNB": "AMZNB",
+  "ANET": "ANET",
+  "ANT": "ANTB",
+  "ANTB": "ANTB",
+  "APLD": "APLD",
+  "APP": "APPB",
+  "APPB": "APPB",
+  "ARM": "ARMB",
+  "ARMB": "ARMB",
+  "ARTY": "ARTYB",
+  "ARTYB": "ARTYB",
+  "ASE": "ASE",
+  "ASML": "ASMLB",
+  "ASMLB": "ASMLB",
+  "ASTS": "ASTSB",
+  "ASTSB": "ASTSB",
+  "AVGO": "AVGOB",
+  "AVGOB": "AVGOB",
+  "AXTI": "AXTIB",
+  "AXTIB": "AXTIB",
+  "BABA": "BABAB",
+  "BABAB": "BABAB",
+  "BAC": "BAC",
+  "BBX": "BBX",
+  "BE": "BEB",
+  "BEB": "BEB",
+  "BITO": "BITO",
+  "BMNR": "BMNRB",
+  "BMNRB": "BMNRB",
+  "BNC": "BNCB",
+  "BNCB": "BNCB",
+  "BOT": "BOTB",
+  "BOTB": "BOTB",
+  "BRKB": "BRKBB",
+  "BRKBB": "BRKBB",
+  "BSP": "BSPB",
+  "BSPB": "BSPB",
+  "BWET": "BWET",
+  "BX": "BX",
+  "BYD": "BYD",
+  "BZ": "BZ",
+  "CAT": "CAT",
+  "CBRS": "CBRSB",
+  "CBRSB": "CBRSB",
+  "CCJ": "CCJ",
+  "CEG": "CEG",
+  "CIEN": "CIEN",
+  "CL": "CL",
+  "COHR": "COHRB",
+  "COHRB": "COHRB",
+  "COIN": "COINB",
+  "COINB": "COINB",
+  "COPPER": "COPPER",
+  "COST": "COST",
+  "CRCL": "CRCLB",
+  "CRCLB": "CRCLB",
+  "CRDO": "CRDOB",
+  "CRDOB": "CRDOB",
+  "CRM": "CRMB",
+  "CRMB": "CRMB",
+  "CRML": "CRML",
+  "CRWD": "CRWDB",
+  "CRWDB": "CRWDB",
+  "CRWV": "CRWVB",
+  "CRWVB": "CRWVB",
+  "CSCO": "CSCO",
+  "CSOPSAMSUNG2L": "CSOPSAMSUNG2L",
+  "CSOPSKHYNIX2L": "CSOPSKHYNIX2L",
+  "CVNA": "CVNA",
+  "CXMT": "CXMT",
+  "CYPH": "CYPHB",
+  "CYPHB": "CYPHB",
+  "DDOG": "DDOG",
+  "DELL": "DELLB",
+  "DELLB": "DELLB",
+  "DIS": "DIS",
+  "DJT": "DJTB",
+  "DJTB": "DJTB",
+  "DKNG": "DKNG",
+  "DRAM": "DRAMB",
+  "DRAMB": "DRAMB",
+  "EBAY": "EBAY",
+  "EIDO": "EIDO",
+  "EQT": "EQT",
+  "ETN": "ETN",
+  "EWJ": "EWJB",
+  "EWJB": "EWJB",
+  "EWT": "EWTB",
+  "EWTB": "EWTB",
+  "EWY": "EWYB",
+  "EWYB": "EWYB",
+  "EWZ": "EWZB",
+  "EWZB": "EWZB",
+  "EWZS": "EWZSB",
+  "EWZSB": "EWZSB",
+  "FLEX": "FLEX",
+  "FLNC": "FLNCB",
+  "FLNCB": "FLNCB",
+  "FOXCONN": "FOXCONN",
+  "FRHC": "FRHCB",
+  "FRHCB": "FRHCB",
+  "FWDI": "FWDIB",
+  "FWDIB": "FWDIB",
+  "GDX": "GDX",
+  "GEV": "GEVB",
+  "GEVB": "GEVB",
+  "GIGADEV": "GIGADEV",
+  "GLW": "GLWB",
+  "GLWB": "GLWB",
+  "GME": "GMEB",
+  "GMEB": "GMEB",
+  "GOOGL": "GOOGLB",
+  "GOOGLB": "GOOGLB",
+  "GPRO": "GPROB",
+  "GPROB": "GPROB",
+  "GS": "GSB",
+  "GSB": "GSB",
+  "GTLB": "GTLB",
+  "HANMI": "HANMI",
+  "HD": "HD",
+  "HIMS": "HIMSB",
+  "HIMSB": "HIMSB",
+  "HK0625": "HK0625",
+  "HK0700": "HK0700",
+  "HK0992": "HK0992",
+  "HK1810": "HK1810",
+  "HK1888": "HK1888",
+  "HOOD": "HOODB",
+  "HOODB": "HOODB",
+  "HPE": "HPEB",
+  "HPEB": "HPEB",
+  "HUT": "HUT",
+  "HYUNDAI": "HYUNDAI",
+  "IBIT": "IBITB",
+  "IBITB": "IBITB",
+  "IBKR": "IBKR",
+  "IBM": "IBMB",
+  "IBMB": "IBMB",
+  "IGV": "IGVB",
+  "IGVB": "IGVB",
+  "INTC": "INTCB",
+  "INTCB": "INTCB",
+  "INTW": "INTWB",
+  "INTWB": "INTWB",
+  "IONQ": "IONQ",
+  "IREN": "IRENB",
+  "IRENB": "IRENB",
+  "IWM": "IWMB",
+  "IWMB": "IWMB",
+  "JNJ": "JNJ",
+  "JPM": "JPMB",
+  "JPMB": "JPMB",
+  "KLAC": "KLAC",
+  "KO": "KO",
+  "KODEX200": "KODEX200",
+  "KORU": "KORUB",
+  "KORUB": "KORUB",
+  "KSTR": "KSTRB",
+  "KSTRB": "KSTRB",
+  "KUAISHOU": "KUAISHOU",
+  "LGELECTRONICS": "LGELECTRONICS",
+  "LITE": "LITEB",
+  "LITEB": "LITEB",
+  "LLY": "LLYB",
+  "LLYB": "LLYB",
+  "LRCX": "LRCX",
+  "LYTE": "LYTE",
+  "MARA": "MARA",
+  "MCD": "MCD",
+  "MDB": "MDBB",
+  "MDBB": "MDBB",
+  "MDT": "MDT",
+  "MEDIATEK": "MEDIATEK",
+  "MEITUAN": "MEITUAN",
+  "MELI": "MELIB",
+  "MELIB": "MELIB",
+  "META": "METAB",
+  "METAB": "METAB",
+  "MINIMAX": "MINIMAXB",
+  "MINIMAXB": "MINIMAXB",
+  "MOONSHOT": "MOONSHOT",
+  "MP": "MP",
+  "MRK": "MRK",
+  "MRNA": "MRNAB",
+  "MRNAB": "MRNAB",
+  "MRVL": "MRVLB",
+  "MRVLB": "MRVLB",
+  "MSFT": "MSFTB",
+  "MSFTB": "MSFTB",
+  "MSTR": "MSTRB",
+  "MSTRB": "MSTRB",
+  "MSTU": "MSTU",
+  "MU": "MUB",
+  "MUB": "MUB",
+  "MUU": "MUUB",
+  "MUUB": "MUUB",
+  "MVLL": "MVLLB",
+  "MVLLB": "MVLLB",
+  "NATGAS": "NATGAS",
+  "NAVER": "NAVER",
+  "NBIS": "NBISB",
+  "NBISB": "NBISB",
+  "NET": "NET",
+  "NFLX": "NFLXB",
+  "NFLXB": "NFLXB",
+  "NIO": "NIO",
+  "NKE": "NKE",
+  "NOK": "NOKB",
+  "NOKB": "NOKB",
+  "NOW": "NOW",
+  "NU": "NUB",
+  "NUB": "NUB",
+  "NVDA": "NVDAB",
+  "NVDAB": "NVDAB",
+  "NVDL": "NVDL",
+  "NVO": "NVO",
+  "OKLO": "OKLO",
+  "ONDS": "ONDS",
+  "OPENAI": "OPENAI",
+  "ORCL": "ORCLB",
+  "ORCLB": "ORCLB",
+  "OURA": "OURA",
+  "OXY": "OXY",
+  "PANW": "PANW",
+  "PATH": "PATH",
+  "PAYP": "PAYP",
+  "PDD": "PDDB",
+  "PDDB": "PDDB",
+  "PENG": "PENGB",
+  "PENGB": "PENGB",
+  "PFE": "PFE",
+  "PLTR": "PLTRB",
+  "PLTRB": "PLTRB",
+  "POPMART": "POPMART",
+  "PYPL": "PYPLB",
+  "PYPLB": "PYPLB",
+  "QCOM": "QCOMB",
+  "QCOMB": "QCOMB",
+  "QNTX": "QNTX",
+  "QQQ": "QQQB",
+  "QQQB": "QQQB",
+  "RAM": "RAM",
+  "RDDT": "RDDTB",
+  "RDDTB": "RDDTB",
+  "RDW": "RDW",
+  "RIVN": "RIVN",
+  "RKLB": "RKLBB",
+  "RKLBB": "RKLBB",
+  "RUM": "RUM",
+  "SAMSUNG": "SAMSUNG",
+  "SAMSUNGEM": "SAMSUNGEM",
+  "SECZ": "SECZB",
+  "SECZB": "SECZB",
+  "SHAZ": "SHAZB",
+  "SHAZB": "SHAZB",
+  "SHOP": "SHOP",
+  "SKDD": "SKDDB",
+  "SKDDB": "SKDDB",
+  "SKHY": "SKHYB",
+  "SKHYB": "SKHYB",
+  "SKHYNIX": "SKHYNIX",
+  "SKUU": "SKUUB",
+  "SKUUB": "SKUUB",
+  "SMCI": "SMCIB",
+  "SMCIB": "SMCIB",
+  "SMH": "SMHB",
+  "SMHB": "SMHB",
+  "SMR": "SMR",
+  "SNDK": "SNDKB",
+  "SNDKB": "SNDKB",
+  "SNOW": "SNOW",
+  "SNPS": "SNPS",
+  "SNXX": "SNXXB",
+  "SNXXB": "SNXXB",
+  "SOFI": "SOFI",
+  "SONY": "SONY",
+  "SOXL": "SOXLB",
+  "SOXLB": "SOXLB",
+  "SOXS": "SOXSB",
+  "SOXSB": "SOXSB",
+  "SOXX": "SOXXB",
+  "SOXXB": "SOXXB",
+  "SPCX": "SPCXB",
+  "SPCXB": "SPCXB",
+  "SPY": "SPYB",
+  "SPYB": "SPYB",
+  "SQQQ": "SQQQB",
+  "SQQQB": "SQQQB",
+  "STM": "STM",
+  "STRC": "STRC",
+  "STXX": "STXX",
+  "TBT": "TBT",
+  "TEAM": "TEAM",
+  "TEM": "TEM",
+  "TENCENT": "TENCENTB",
+  "TENCENTB": "TENCENTB",
+  "TER": "TER",
+  "TMF": "TMFB",
+  "TMFB": "TMFB",
+  "TQQQ": "TQQQB",
+  "TQQQB": "TQQQB",
+  "TSLA": "TSLAB",
+  "TSLAB": "TSLAB",
+  "TSLL": "TSLL",
+  "TSM": "TSMB",
+  "TSMB": "TSMB",
+  "TTWO": "TTWOB",
+  "TTWOB": "TTWOB",
+  "TWST": "TWST",
+  "TXN": "TXN",
+  "TZA": "TZA",
+  "UBER": "UBER",
+  "UNH": "UNH",
+  "UNITREE": "UNITREE",
+  "URNM": "URNM",
+  "USAR": "USARB",
+  "USARB": "USARB",
+  "USDBRL": "USDBRL",
+  "USDEX": "USDEX",
+  "UVXY": "UVXYB",
+  "UVXYB": "UVXYB",
+  "V": "V",
+  "VKTX": "VKTX",
+  "VRT": "VRT",
+  "VST": "VSTB",
+  "VSTB": "VSTB",
+  "WDC": "WDCB",
+  "WDCB": "WDCB",
+  "WEN": "WENB",
+  "WENB": "WENB",
+  "WMT": "WMT",
+  "XAG": "XAG",
+  "XAU": "XAU",
+  "XBI": "XBI",
+  "XIAOMI": "XIAOMI",
+  "XLE": "XLE",
+  "XOM": "XOM",
+  "XPD": "XPD",
+  "XPT": "XPT",
+  "ZCSH": "ZCSH",
+  "ZHIPU": "ZHIPUB",
+  "ZHIPUB": "ZHIPUB",
+  "ZHONGJI": "ZHONGJI",
+  "ZM": "ZMB",
+  "ZMB": "ZMB",
+  "ZS": "ZS"
+ },
+ "coins": {
+  "AAOIB": {
+   "cmc_slug": "applied-optoelectronics-tokenized-bstocks",
+   "coin": "AAOIB",
+   "futures": [
+    "AAOI"
+   ],
+   "name": "Applied Optoelectronics, Inc.",
+   "spot": [
+    "AAOIB"
+   ],
+   "underlying_symbol": "AAOI",
+   "underlying_type": "EQUITY"
+  },
+  "AAPLB": {
+   "cmc_slug": "apple-tokenized-bstocks",
+   "coin": "AAPLB",
+   "futures": [
+    "AAPL"
+   ],
+   "name": "Apple Inc.",
+   "spot": [
+    "AAPLB"
+   ],
+   "underlying_symbol": "AAPL",
+   "underlying_type": "EQUITY"
+  },
+  "ABBV": {
+   "cmc_slug": "abbv",
+   "coin": "ABBV",
+   "futures": [
+    "ABBV"
+   ],
+   "name": "AbbVie Inc.",
+   "spot": [],
+   "underlying_symbol": "ABBV",
+   "underlying_type": "EQUITY"
+  },
+  "ACN": {
+   "cmc_slug": "acn",
+   "coin": "ACN",
+   "futures": [
+    "ACN"
+   ],
+   "name": "Accenture plc",
+   "spot": [],
+   "underlying_symbol": "ACN",
+   "underlying_type": "EQUITY"
+  },
+  "ADBEB": {
+   "cmc_slug": "adobe-tokenized-bstocks",
+   "coin": "ADBEB",
+   "futures": [
+    "ADBE"
+   ],
+   "name": "Adobe Inc.",
+   "spot": [
+    "ADBEB"
+   ],
+   "underlying_symbol": "ADBE",
+   "underlying_type": "EQUITY"
+  },
+  "AGPUB": {
+   "cmc_slug": "axe-compute-tokenized-bstocks",
+   "coin": "AGPUB",
+   "futures": [
+    "AGPU"
+   ],
+   "name": "Axe Compute Inc.",
+   "spot": [
+    "AGPUB"
+   ],
+   "underlying_symbol": "AGPU",
+   "underlying_type": "EQUITY"
+  },
+  "AKAM": {
+   "cmc_slug": "akam",
+   "coin": "AKAM",
+   "futures": [
+    "AKAM"
+   ],
+   "name": "Akamai Technologies, Inc.",
+   "spot": [],
+   "underlying_symbol": "AKAM",
+   "underlying_type": "EQUITY"
+  },
+  "ALABB": {
+   "cmc_slug": "astera-labs-tokenized-bstocks",
+   "coin": "ALABB",
+   "futures": [
+    "ALAB"
+   ],
+   "name": "Astera Labs, Inc.",
+   "spot": [
+    "ALABB"
+   ],
+   "underlying_symbol": "ALAB",
+   "underlying_type": "EQUITY"
+  },
+  "AMATB": {
+   "cmc_slug": "applied-materials-tokenized-bstocks",
+   "coin": "AMATB",
+   "futures": [
+    "AMAT"
+   ],
+   "name": "Applied Materials, Inc.",
+   "spot": [
+    "AMATB"
+   ],
+   "underlying_symbol": "AMAT",
+   "underlying_type": "EQUITY"
+  },
+  "AMCB": {
+   "cmc_slug": "amc-entertainment-holdings-tokenized-bstocks",
+   "coin": "AMCB",
+   "futures": [
+    "AMC"
+   ],
+   "name": "AMC Entertainment Holdings, Inc.",
+   "spot": [
+    "AMCB"
+   ],
+   "underlying_symbol": "AMC",
+   "underlying_type": "EQUITY"
+  },
+  "AMDB": {
+   "cmc_slug": "advanced-micro-devices-tokenized-bstocks",
+   "coin": "AMDB",
+   "futures": [
+    "AMD"
+   ],
+   "name": "Advanced Micro Devices, Inc.",
+   "spot": [
+    "AMDB"
+   ],
+   "underlying_symbol": "AMD",
+   "underlying_type": "EQUITY"
+  },
+  "AMDL": {
+   "cmc_slug": "amdl",
+   "coin": "AMDL",
+   "futures": [
+    "AMDL"
+   ],
+   "name": "GraniteShares 2x Long AMD Daily ETF",
+   "spot": [],
+   "underlying_symbol": "AMDL",
+   "underlying_type": "EQUITY"
+  },
+  "AMGN": {
+   "cmc_slug": "amgn",
+   "coin": "AMGN",
+   "futures": [
+    "AMGN"
+   ],
+   "name": "Amgen Inc.",
+   "spot": [],
+   "underlying_symbol": "AMGN",
+   "underlying_type": "EQUITY"
+  },
+  "AMZNB": {
+   "cmc_slug": "amazon-tokenized-bstocks",
+   "coin": "AMZNB",
+   "futures": [
+    "AMZN"
+   ],
+   "name": "Amazon.com, Inc.",
+   "spot": [
+    "AMZNB"
+   ],
+   "underlying_symbol": "AMZN",
+   "underlying_type": "EQUITY"
+  },
+  "ANET": {
+   "cmc_slug": "anet",
+   "coin": "ANET",
+   "futures": [
+    "ANET"
+   ],
+   "name": "Arista Networks, Inc.",
+   "spot": [],
+   "underlying_symbol": "ANET",
+   "underlying_type": "EQUITY"
+  },
+  "ANTB": {
+   "cmc_slug": "anthropic-tokenized-bstocks",
+   "coin": "ANTB",
+   "futures": [
+    "ANT"
+   ],
+   "name": "Anthropic, PBC",
+   "spot": [
+    "ANTB"
+   ],
+   "underlying_symbol": "ANT",
+   "underlying_type": "EQUITY"
+  },
+  "APLD": {
+   "cmc_slug": "apld",
+   "coin": "APLD",
+   "futures": [
+    "APLD"
+   ],
+   "name": "Applied Digital Corporation",
+   "spot": [],
+   "underlying_symbol": "APLD",
+   "underlying_type": "EQUITY"
+  },
+  "APPB": {
+   "cmc_slug": "applovin-corp-tokenized-bstocks",
+   "coin": "APPB",
+   "futures": [
+    "APP"
+   ],
+   "name": "AppLovin Corporation",
+   "spot": [
+    "APPB"
+   ],
+   "underlying_symbol": "APP",
+   "underlying_type": "EQUITY"
+  },
+  "ARMB": {
+   "cmc_slug": "arm-tokenized-bstocks",
+   "coin": "ARMB",
+   "futures": [
+    "ARM"
+   ],
+   "name": "Arm Holdings plc",
+   "spot": [
+    "ARMB"
+   ],
+   "underlying_symbol": "ARM",
+   "underlying_type": "EQUITY"
+  },
+  "ARTYB": {
+   "cmc_slug": "ishares-future-ai-tech-etf-tokenized-bstocks",
+   "coin": "ARTYB",
+   "futures": [
+    "ARTY"
+   ],
+   "name": "iShares Future AI & Tech ETF",
+   "spot": [
+    "ARTYB"
+   ],
+   "underlying_symbol": "ARTY",
+   "underlying_type": "EQUITY"
+  },
+  "ASE": {
+   "cmc_slug": "ase",
+   "coin": "ASE",
+   "futures": [
+    "ASE"
+   ],
+   "name": "ASE Technology Holding Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "3711.TW",
+   "underlying_type": "TW_EQUITY"
+  },
+  "ASMLB": {
+   "cmc_slug": "asml-tokenized-bstocks",
+   "coin": "ASMLB",
+   "futures": [
+    "ASML"
+   ],
+   "name": "ASML Holding N.V.",
+   "spot": [
+    "ASMLB"
+   ],
+   "underlying_symbol": "ASML",
+   "underlying_type": "EQUITY"
+  },
+  "ASTSB": {
+   "cmc_slug": "ast-spacemobile-tokenized-bstocks",
+   "coin": "ASTSB",
+   "futures": [
+    "ASTS"
+   ],
+   "name": "AST SpaceMobile, Inc.",
+   "spot": [
+    "ASTSB"
+   ],
+   "underlying_symbol": "ASTS",
+   "underlying_type": "EQUITY"
+  },
+  "AVGOB": {
+   "cmc_slug": "broadcom-tokenized-bstocks",
+   "coin": "AVGOB",
+   "futures": [
+    "AVGO"
+   ],
+   "name": "Broadcom Inc.",
+   "spot": [
+    "AVGOB"
+   ],
+   "underlying_symbol": "AVGO",
+   "underlying_type": "EQUITY"
+  },
+  "AXTIB": {
+   "cmc_slug": "axt-tokenized-bstocks",
+   "coin": "AXTIB",
+   "futures": [
+    "AXTI"
+   ],
+   "name": "AXT, Inc.",
+   "spot": [
+    "AXTIB"
+   ],
+   "underlying_symbol": "AXTI",
+   "underlying_type": "EQUITY"
+  },
+  "BABAB": {
+   "cmc_slug": "alibaba-tokenized-bstocks",
+   "coin": "BABAB",
+   "futures": [
+    "BABA"
+   ],
+   "name": "Alibaba Group Holding Limited",
+   "spot": [
+    "BABAB"
+   ],
+   "underlying_symbol": "BABA",
+   "underlying_type": "EQUITY"
+  },
+  "BAC": {
+   "cmc_slug": "bac",
+   "coin": "BAC",
+   "futures": [
+    "BAC"
+   ],
+   "name": "Bank of America Corporation",
+   "spot": [],
+   "underlying_symbol": "BAC",
+   "underlying_type": "EQUITY"
+  },
+  "BBX": {
+   "cmc_slug": "bbx",
+   "coin": "BBX",
+   "futures": [
+    "BBX"
+   ],
+   "name": "BBX",
+   "spot": [],
+   "underlying_symbol": "BBX",
+   "underlying_type": "EQUITY"
+  },
+  "BEB": {
+   "cmc_slug": "bloom-energy-tokenized-bstocks",
+   "coin": "BEB",
+   "futures": [
+    "BE"
+   ],
+   "name": "Bloom Energy Corporation",
+   "spot": [
+    "BEB"
+   ],
+   "underlying_symbol": "BE",
+   "underlying_type": "EQUITY"
+  },
+  "BITO": {
+   "cmc_slug": "bito",
+   "coin": "BITO",
+   "futures": [
+    "BITO"
+   ],
+   "name": "ProShares Bitcoin ETF",
+   "spot": [],
+   "underlying_symbol": "BITO",
+   "underlying_type": "EQUITY"
+  },
+  "BMNRB": {
+   "cmc_slug": "bitmine-immersion-technologies-tokenized-bstocks",
+   "coin": "BMNRB",
+   "futures": [
+    "BMNR"
+   ],
+   "name": "Bitmine Immersion Technologies, Inc.",
+   "spot": [
+    "BMNRB"
+   ],
+   "underlying_symbol": "BMNR",
+   "underlying_type": "EQUITY"
+  },
+  "BNCB": {
+   "cmc_slug": "bnb-standard-corporation-tokenized-bstocks",
+   "coin": "BNCB",
+   "futures": [
+    "BNC"
+   ],
+   "name": "BNB Standard Corporation",
+   "spot": [
+    "BNCB"
+   ],
+   "underlying_symbol": "BNC",
+   "underlying_type": "EQUITY"
+  },
+  "BOTB": {
+   "cmc_slug": "robostrategy-inc-tokenized-bstocks",
+   "coin": "BOTB",
+   "futures": [
+    "BOT"
+   ],
+   "name": "Robostrategy, Inc.",
+   "spot": [
+    "BOTB"
+   ],
+   "underlying_symbol": "BOT",
+   "underlying_type": "EQUITY"
+  },
+  "BRKBB": {
+   "cmc_slug": "berkshire-hathaway-tokenized-bstocks",
+   "coin": "BRKBB",
+   "futures": [
+    "BRKB"
+   ],
+   "name": "Berkshire Hathaway Inc.",
+   "spot": [
+    "BRKBB"
+   ],
+   "underlying_symbol": "BRK-B",
+   "underlying_type": "EQUITY"
+  },
+  "BSPB": {
+   "cmc_slug": "bending-spoons-tokenized-bstocks",
+   "coin": "BSPB",
+   "futures": [
+    "BSP"
+   ],
+   "name": "Bending Spoons S.p.A.",
+   "spot": [
+    "BSPB"
+   ],
+   "underlying_symbol": "BSP",
+   "underlying_type": "EQUITY"
+  },
+  "BWET": {
+   "cmc_slug": "bwet",
+   "coin": "BWET",
+   "futures": [
+    "BWET"
+   ],
+   "name": "Breakwave Tanker Shipping ETF",
+   "spot": [],
+   "underlying_symbol": "BWET",
+   "underlying_type": "EQUITY"
+  },
+  "BX": {
+   "cmc_slug": "bx",
+   "coin": "BX",
+   "futures": [
+    "BX"
+   ],
+   "name": "Blackstone Inc.",
+   "spot": [],
+   "underlying_symbol": "BX",
+   "underlying_type": "EQUITY"
+  },
+  "BYD": {
+   "cmc_slug": "byd",
+   "coin": "BYD",
+   "futures": [
+    "BYD"
+   ],
+   "name": "BYD Company Limited",
+   "spot": [],
+   "underlying_symbol": "1211.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "BZ": {
+   "cmc_slug": "bz",
+   "coin": "BZ",
+   "futures": [
+    "BZ"
+   ],
+   "name": "Brent Oil (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "BZ",
+   "underlying_type": "COMMODITY"
+  },
+  "CAT": {
+   "cmc_slug": "cat",
+   "coin": "CAT",
+   "futures": [
+    "CAT"
+   ],
+   "name": "Caterpillar Inc.",
+   "spot": [],
+   "underlying_symbol": "CAT",
+   "underlying_type": "EQUITY"
+  },
+  "CBRSB": {
+   "cmc_slug": "cerebras-tokenized-bstocks",
+   "coin": "CBRSB",
+   "futures": [
+    "CBRS"
+   ],
+   "name": "Cerebras Systems Inc.",
+   "spot": [
+    "CBRSB"
+   ],
+   "underlying_symbol": "CBRS",
+   "underlying_type": "EQUITY"
+  },
+  "CCJ": {
+   "cmc_slug": "ccj",
+   "coin": "CCJ",
+   "futures": [
+    "CCJ"
+   ],
+   "name": "Cameco Corporation",
+   "spot": [],
+   "underlying_symbol": "CCJ",
+   "underlying_type": "EQUITY"
+  },
+  "CEG": {
+   "cmc_slug": "ceg",
+   "coin": "CEG",
+   "futures": [
+    "CEG"
+   ],
+   "name": "Constellation Energy Corporation",
+   "spot": [],
+   "underlying_symbol": "CEG",
+   "underlying_type": "EQUITY"
+  },
+  "CIEN": {
+   "cmc_slug": "cien",
+   "coin": "CIEN",
+   "futures": [
+    "CIEN"
+   ],
+   "name": "Ciena Corporation",
+   "spot": [],
+   "underlying_symbol": "CIEN",
+   "underlying_type": "EQUITY"
+  },
+  "CL": {
+   "cmc_slug": "cl",
+   "coin": "CL",
+   "futures": [
+    "CL"
+   ],
+   "name": "Crude Oil Futures (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "CL",
+   "underlying_type": "COMMODITY"
+  },
+  "COHRB": {
+   "cmc_slug": "coherent-tokenized-bstocks",
+   "coin": "COHRB",
+   "futures": [
+    "COHR"
+   ],
+   "name": "Coherent Corp.",
+   "spot": [
+    "COHRB"
+   ],
+   "underlying_symbol": "COHR",
+   "underlying_type": "EQUITY"
+  },
+  "COINB": {
+   "cmc_slug": "coinbase-tokenized-bstocks",
+   "coin": "COINB",
+   "futures": [
+    "COIN"
+   ],
+   "name": "Coinbase Global, Inc.",
+   "spot": [
+    "COINB"
+   ],
+   "underlying_symbol": "COIN",
+   "underlying_type": "EQUITY"
+  },
+  "COPPER": {
+   "cmc_slug": "copper",
+   "coin": "COPPER",
+   "futures": [
+    "COPPER"
+   ],
+   "name": "$COPPER",
+   "spot": [],
+   "underlying_symbol": "COPPER",
+   "underlying_type": "COMMODITY"
+  },
+  "COST": {
+   "cmc_slug": "cost",
+   "coin": "COST",
+   "futures": [
+    "COST"
+   ],
+   "name": "Costco Wholesale Corporation",
+   "spot": [],
+   "underlying_symbol": "COST",
+   "underlying_type": "EQUITY"
+  },
+  "CRCLB": {
+   "cmc_slug": "circle-internet-group-tokenized-bstocks",
+   "coin": "CRCLB",
+   "futures": [
+    "CRCL"
+   ],
+   "name": "Circle Internet Group",
+   "spot": [
+    "CRCLB"
+   ],
+   "underlying_symbol": "CRCL",
+   "underlying_type": "EQUITY"
+  },
+  "CRDOB": {
+   "cmc_slug": "credo-technology-tokenized-bstocks",
+   "coin": "CRDOB",
+   "futures": [
+    "CRDO"
+   ],
+   "name": "Credo Technology Group Holding Ltd",
+   "spot": [
+    "CRDOB"
+   ],
+   "underlying_symbol": "CRDO",
+   "underlying_type": "EQUITY"
+  },
+  "CRMB": {
+   "cmc_slug": "salesforce-tokenized-bstocks",
+   "coin": "CRMB",
+   "futures": [
+    "CRM"
+   ],
+   "name": "Salesforce, Inc.",
+   "spot": [
+    "CRMB"
+   ],
+   "underlying_symbol": "CRM",
+   "underlying_type": "EQUITY"
+  },
+  "CRML": {
+   "cmc_slug": "crml",
+   "coin": "CRML",
+   "futures": [
+    "CRML"
+   ],
+   "name": "Critical Metals Corp.",
+   "spot": [],
+   "underlying_symbol": "CRML",
+   "underlying_type": "EQUITY"
+  },
+  "CRWDB": {
+   "cmc_slug": "crowdstrike-tokenized-bstocks",
+   "coin": "CRWDB",
+   "futures": [
+    "CRWD"
+   ],
+   "name": "CrowdStrike Holdings, Inc.",
+   "spot": [
+    "CRWDB"
+   ],
+   "underlying_symbol": "CRWD",
+   "underlying_type": "EQUITY"
+  },
+  "CRWVB": {
+   "cmc_slug": "coreweave-tokenized-bstocks",
+   "coin": "CRWVB",
+   "futures": [
+    "CRWV"
+   ],
+   "name": "CoreWeave, Inc.",
+   "spot": [
+    "CRWVB"
+   ],
+   "underlying_symbol": "CRWV",
+   "underlying_type": "EQUITY"
+  },
+  "CSCO": {
+   "cmc_slug": "csco",
+   "coin": "CSCO",
+   "futures": [
+    "CSCO"
+   ],
+   "name": "Cisco Systems, Inc.",
+   "spot": [],
+   "underlying_symbol": "CSCO",
+   "underlying_type": "EQUITY"
+  },
+  "CSOPSAMSUNG2L": {
+   "cmc_slug": "csopsamsung2l",
+   "coin": "CSOPSAMSUNG2L",
+   "futures": [
+    "CSOPSAMSUNG2L"
+   ],
+   "name": "CSOP Samsung Daily Max (2x) (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "CSOPSAMSUNG2L",
+   "underlying_type": "HK_EQUITY"
+  },
+  "CSOPSKHYNIX2L": {
+   "cmc_slug": "csopskhynix2l",
+   "coin": "CSOPSKHYNIX2L",
+   "futures": [
+    "CSOPSKHYNIX2L"
+   ],
+   "name": "CSOP SK Hynix Daily Max (2x) Leveraged Product (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "CSOPSKHYNIX2L",
+   "underlying_type": "HK_EQUITY"
+  },
+  "CVNA": {
+   "cmc_slug": "cvna",
+   "coin": "CVNA",
+   "futures": [
+    "CVNA"
+   ],
+   "name": "Carvana Co.",
+   "spot": [],
+   "underlying_symbol": "CVNA",
+   "underlying_type": "EQUITY"
+  },
+  "CXMT": {
+   "cmc_slug": "cxmt",
+   "coin": "CXMT",
+   "futures": [
+    "CXMT"
+   ],
+   "name": "CXMT Corporation",
+   "spot": [],
+   "underlying_symbol": "688825.SS",
+   "underlying_type": "CN_EQUITY"
+  },
+  "CYPHB": {
+   "cmc_slug": "cypherpunk-technologies-tokenized-bstocks",
+   "coin": "CYPHB",
+   "futures": [
+    "CYPH"
+   ],
+   "name": "Cypherpunk Technologies Inc.",
+   "spot": [
+    "CYPHB"
+   ],
+   "underlying_symbol": "CYPH",
+   "underlying_type": "EQUITY"
+  },
+  "DDOG": {
+   "cmc_slug": "ddog",
+   "coin": "DDOG",
+   "futures": [
+    "DDOG"
+   ],
+   "name": "Datadog, Inc.",
+   "spot": [],
+   "underlying_symbol": "DDOG",
+   "underlying_type": "EQUITY"
+  },
+  "DELLB": {
+   "cmc_slug": "dell-tokenized-bstocks",
+   "coin": "DELLB",
+   "futures": [
+    "DELL"
+   ],
+   "name": "Dell Technologies Inc.",
+   "spot": [
+    "DELLB"
+   ],
+   "underlying_symbol": "DELL",
+   "underlying_type": "EQUITY"
+  },
+  "DIS": {
+   "cmc_slug": "dis",
+   "coin": "DIS",
+   "futures": [
+    "DIS"
+   ],
+   "name": "The Walt Disney Company",
+   "spot": [],
+   "underlying_symbol": "DIS",
+   "underlying_type": "EQUITY"
+  },
+  "DJTB": {
+   "cmc_slug": "trump-media-technology-group-tokenized-bstocks",
+   "coin": "DJTB",
+   "futures": [
+    "DJT"
+   ],
+   "name": "Trump Media & Technology Group Corp.",
+   "spot": [
+    "DJTB"
+   ],
+   "underlying_symbol": "DJT",
+   "underlying_type": "EQUITY"
+  },
+  "DKNG": {
+   "cmc_slug": "dkng",
+   "coin": "DKNG",
+   "futures": [
+    "DKNG"
+   ],
+   "name": "DraftKings Inc.",
+   "spot": [],
+   "underlying_symbol": "DKNG",
+   "underlying_type": "EQUITY"
+  },
+  "DRAMB": {
+   "cmc_slug": "roundhill-memory-etf-tokenized-bstocks",
+   "coin": "DRAMB",
+   "futures": [
+    "DRAM"
+   ],
+   "name": "Roundhill Memory ETF",
+   "spot": [
+    "DRAMB"
+   ],
+   "underlying_symbol": "DRAM",
+   "underlying_type": "EQUITY"
+  },
+  "EBAY": {
+   "cmc_slug": "ebay",
+   "coin": "EBAY",
+   "futures": [
+    "EBAY"
+   ],
+   "name": "eBay Inc.",
+   "spot": [],
+   "underlying_symbol": "EBAY",
+   "underlying_type": "EQUITY"
+  },
+  "EIDO": {
+   "cmc_slug": "eido",
+   "coin": "EIDO",
+   "futures": [
+    "EIDO"
+   ],
+   "name": "iShares MSCI Indonesia ETF",
+   "spot": [],
+   "underlying_symbol": "EIDO",
+   "underlying_type": "EQUITY"
+  },
+  "EQT": {
+   "cmc_slug": "eqt",
+   "coin": "EQT",
+   "futures": [
+    "EQT"
+   ],
+   "name": "EQT Corporation",
+   "spot": [],
+   "underlying_symbol": "EQT",
+   "underlying_type": "EQUITY"
+  },
+  "ETN": {
+   "cmc_slug": "etn",
+   "coin": "ETN",
+   "futures": [
+    "ETN"
+   ],
+   "name": "Eaton Corporation plc",
+   "spot": [],
+   "underlying_symbol": "ETN",
+   "underlying_type": "EQUITY"
+  },
+  "EWJB": {
+   "cmc_slug": "ishares-msci-japan-etf-tokenized-bstocks",
+   "coin": "EWJB",
+   "futures": [
+    "EWJ"
+   ],
+   "name": "iShares MSCI Japan ETF",
+   "spot": [
+    "EWJB"
+   ],
+   "underlying_symbol": "EWJ",
+   "underlying_type": "EQUITY"
+  },
+  "EWTB": {
+   "cmc_slug": "ishares-msci-taiwan-etf-tokenized-bstocks",
+   "coin": "EWTB",
+   "futures": [
+    "EWT"
+   ],
+   "name": "iShares MSCI Taiwan ETF",
+   "spot": [
+    "EWTB"
+   ],
+   "underlying_symbol": "EWT",
+   "underlying_type": "EQUITY"
+  },
+  "EWYB": {
+   "cmc_slug": "ishares-msci-south-korea-etf-tokenized-bstocks",
+   "coin": "EWYB",
+   "futures": [
+    "EWY"
+   ],
+   "name": "iShares MSCI South Korea ETF",
+   "spot": [
+    "EWYB"
+   ],
+   "underlying_symbol": "EWY",
+   "underlying_type": "EQUITY"
+  },
+  "EWZB": {
+   "cmc_slug": "ishares-msci-brazil-etf-tokenized-bstocks",
+   "coin": "EWZB",
+   "futures": [
+    "EWZ"
+   ],
+   "name": "iShares MSCI Brazil ETF",
+   "spot": [
+    "EWZB"
+   ],
+   "underlying_symbol": "EWZ",
+   "underlying_type": "EQUITY"
+  },
+  "EWZSB": {
+   "cmc_slug": "ishares-msci-brazil-small-cap-etf-tokenized-bstocks",
+   "coin": "EWZSB",
+   "futures": [
+    "EWZS"
+   ],
+   "name": "iShares MSCI Brazil Small-Cap ETF",
+   "spot": [
+    "EWZSB"
+   ],
+   "underlying_symbol": "EWZS",
+   "underlying_type": "EQUITY"
+  },
+  "FLEX": {
+   "cmc_slug": "flex",
+   "coin": "FLEX",
+   "futures": [
+    "FLEX"
+   ],
+   "name": "Flex Ltd.",
+   "spot": [],
+   "underlying_symbol": "FLEX",
+   "underlying_type": "EQUITY"
+  },
+  "FLNCB": {
+   "cmc_slug": "fluence-energy-tokenized-bstocks",
+   "coin": "FLNCB",
+   "futures": [
+    "FLNC"
+   ],
+   "name": "Fluence Energy, Inc.",
+   "spot": [
+    "FLNCB"
+   ],
+   "underlying_symbol": "FLNC",
+   "underlying_type": "EQUITY"
+  },
+  "FOXCONN": {
+   "cmc_slug": "foxconn",
+   "coin": "FOXCONN",
+   "futures": [
+    "FOXCONN"
+   ],
+   "name": "Hon Hai Precision Industry Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "2317.TW",
+   "underlying_type": "TW_EQUITY"
+  },
+  "FRHCB": {
+   "cmc_slug": "freedom-holding-corp-tokenized-bstocks",
+   "coin": "FRHCB",
+   "futures": [
+    "FRHC"
+   ],
+   "name": "Freedom Holdings Corp.",
+   "spot": [
+    "FRHCB"
+   ],
+   "underlying_symbol": "FRHC",
+   "underlying_type": "EQUITY"
+  },
+  "FWDIB": {
+   "cmc_slug": "forward-industries-tokenized-bstocks",
+   "coin": "FWDIB",
+   "futures": [
+    "FWDI"
+   ],
+   "name": "Forward Industries, Inc.",
+   "spot": [
+    "FWDIB"
+   ],
+   "underlying_symbol": "FWDI",
+   "underlying_type": "EQUITY"
+  },
+  "GDX": {
+   "cmc_slug": "gdx",
+   "coin": "GDX",
+   "futures": [
+    "GDX"
+   ],
+   "name": "VanEck Gold Miners ETF",
+   "spot": [],
+   "underlying_symbol": "GDX",
+   "underlying_type": "EQUITY"
+  },
+  "GEVB": {
+   "cmc_slug": "ge-vernova-inc-tokenized-bstocks",
+   "coin": "GEVB",
+   "futures": [
+    "GEV"
+   ],
+   "name": "GE Vernova Inc.",
+   "spot": [
+    "GEVB"
+   ],
+   "underlying_symbol": "GEV",
+   "underlying_type": "EQUITY"
+  },
+  "GIGADEV": {
+   "cmc_slug": "gigadev",
+   "coin": "GIGADEV",
+   "futures": [
+    "GIGADEV"
+   ],
+   "name": "GigaDevice Semiconductor Inc.",
+   "spot": [],
+   "underlying_symbol": "603986.SS",
+   "underlying_type": "HK_EQUITY"
+  },
+  "GLWB": {
+   "cmc_slug": "corning-tokenized-bstocks",
+   "coin": "GLWB",
+   "futures": [
+    "GLW"
+   ],
+   "name": "Corning Incorporated",
+   "spot": [
+    "GLWB"
+   ],
+   "underlying_symbol": "GLW",
+   "underlying_type": "EQUITY"
+  },
+  "GMEB": {
+   "cmc_slug": "gamestop-tokenized-bstocks",
+   "coin": "GMEB",
+   "futures": [
+    "GME"
+   ],
+   "name": "GameStop Corp.",
+   "spot": [
+    "GMEB"
+   ],
+   "underlying_symbol": "GME",
+   "underlying_type": "EQUITY"
+  },
+  "GOOGLB": {
+   "cmc_slug": "alphabet-tokenized-bstocks",
+   "coin": "GOOGLB",
+   "futures": [
+    "GOOGL"
+   ],
+   "name": "Alphabet Inc.",
+   "spot": [
+    "GOOGLB"
+   ],
+   "underlying_symbol": "GOOGL",
+   "underlying_type": "EQUITY"
+  },
+  "GPROB": {
+   "cmc_slug": "gopro-tokenized-bstocks",
+   "coin": "GPROB",
+   "futures": [
+    "GPRO"
+   ],
+   "name": "GoPro, Inc.",
+   "spot": [
+    "GPROB"
+   ],
+   "underlying_symbol": "GPRO",
+   "underlying_type": "EQUITY"
+  },
+  "GSB": {
+   "cmc_slug": "goldman-sachs-tokenized-bstocks",
+   "coin": "GSB",
+   "futures": [
+    "GS"
+   ],
+   "name": "The Goldman Sachs Group, Inc.",
+   "spot": [
+    "GSB"
+   ],
+   "underlying_symbol": "GS",
+   "underlying_type": "EQUITY"
+  },
+  "GTLB": {
+   "cmc_slug": "gtlb",
+   "coin": "GTLB",
+   "futures": [
+    "GTLB"
+   ],
+   "name": "GitLab Inc.",
+   "spot": [],
+   "underlying_symbol": "GTLB",
+   "underlying_type": "EQUITY"
+  },
+  "HANMI": {
+   "cmc_slug": "hanmi",
+   "coin": "HANMI",
+   "futures": [
+    "HANMI"
+   ],
+   "name": "Hanmi Pharm. Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "128940.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "HD": {
+   "cmc_slug": "hd",
+   "coin": "HD",
+   "futures": [
+    "HD"
+   ],
+   "name": "The Home Depot, Inc.",
+   "spot": [],
+   "underlying_symbol": "HD",
+   "underlying_type": "EQUITY"
+  },
+  "HIMSB": {
+   "cmc_slug": "hims-hers-tokenized-bstocks",
+   "coin": "HIMSB",
+   "futures": [
+    "HIMS"
+   ],
+   "name": "Hims & Hers Health, Inc.",
+   "spot": [
+    "HIMSB"
+   ],
+   "underlying_symbol": "HIMS",
+   "underlying_type": "EQUITY"
+  },
+  "HK0625": {
+   "cmc_slug": "hk0625",
+   "coin": "HK0625",
+   "futures": [
+    "HK0625"
+   ],
+   "name": "SHEIN Global Holdings Limited",
+   "spot": [],
+   "underlying_symbol": "0625.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "HK0700": {
+   "cmc_slug": "hk0700",
+   "coin": "HK0700",
+   "futures": [
+    "HK0700"
+   ],
+   "name": "Tencent Holdings Limited",
+   "spot": [],
+   "underlying_symbol": "0700.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "HK0992": {
+   "cmc_slug": "hk0992",
+   "coin": "HK0992",
+   "futures": [
+    "HK0992"
+   ],
+   "name": "Lenovo Group Limited",
+   "spot": [],
+   "underlying_symbol": "0992.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "HK1810": {
+   "cmc_slug": "hk1810",
+   "coin": "HK1810",
+   "futures": [
+    "HK1810"
+   ],
+   "name": "Xiaomi Corporation",
+   "spot": [],
+   "underlying_symbol": "1810.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "HK1888": {
+   "cmc_slug": "hk1888",
+   "coin": "HK1888",
+   "futures": [
+    "HK1888"
+   ],
+   "name": "Kingboard Laminates Holdings Limited",
+   "spot": [],
+   "underlying_symbol": "1888.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "HOODB": {
+   "cmc_slug": "robinhood-tokenized-bstocks",
+   "coin": "HOODB",
+   "futures": [
+    "HOOD"
+   ],
+   "name": "Robinhood Markets, Inc.",
+   "spot": [
+    "HOODB"
+   ],
+   "underlying_symbol": "HOOD",
+   "underlying_type": "EQUITY"
+  },
+  "HPEB": {
+   "cmc_slug": "hewlett-packard-tokenized-bstocks",
+   "coin": "HPEB",
+   "futures": [
+    "HPE"
+   ],
+   "name": "Hewlett Packard Enterprise Company",
+   "spot": [
+    "HPEB"
+   ],
+   "underlying_symbol": "HPE",
+   "underlying_type": "EQUITY"
+  },
+  "HUT": {
+   "cmc_slug": "hut",
+   "coin": "HUT",
+   "futures": [
+    "HUT"
+   ],
+   "name": "Hut 8 Corp.",
+   "spot": [],
+   "underlying_symbol": "HUT",
+   "underlying_type": "EQUITY"
+  },
+  "HYUNDAI": {
+   "cmc_slug": "hyundai",
+   "coin": "HYUNDAI",
+   "futures": [
+    "HYUNDAI"
+   ],
+   "name": "Hyundai Motor Company",
+   "spot": [],
+   "underlying_symbol": "005380.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "IBITB": {
+   "cmc_slug": "ishares-bitcoin-trust-tokenized-bstocks",
+   "coin": "IBITB",
+   "futures": [
+    "IBIT"
+   ],
+   "name": "iShares Bitcoin Trust ETF",
+   "spot": [
+    "IBITB"
+   ],
+   "underlying_symbol": "IBIT",
+   "underlying_type": "EQUITY"
+  },
+  "IBKR": {
+   "cmc_slug": "ibkr",
+   "coin": "IBKR",
+   "futures": [
+    "IBKR"
+   ],
+   "name": "Interactive Brokers Group, Inc.",
+   "spot": [],
+   "underlying_symbol": "IBKR",
+   "underlying_type": "EQUITY"
+  },
+  "IBMB": {
+   "cmc_slug": "ibm-tokenized-bstocks",
+   "coin": "IBMB",
+   "futures": [
+    "IBM"
+   ],
+   "name": "International Business Machines Corporation",
+   "spot": [
+    "IBMB"
+   ],
+   "underlying_symbol": "IBM",
+   "underlying_type": "EQUITY"
+  },
+  "IGVB": {
+   "cmc_slug": "ishares-expanded-tech-software-sector-etf-tokenized-bstocks",
+   "coin": "IGVB",
+   "futures": [
+    "IGV"
+   ],
+   "name": "iShares Expanded Tech-Software Sector ETF",
+   "spot": [
+    "IGVB"
+   ],
+   "underlying_symbol": "IGV",
+   "underlying_type": "EQUITY"
+  },
+  "INTCB": {
+   "cmc_slug": "intel-tokenized-bstocks",
+   "coin": "INTCB",
+   "futures": [
+    "INTC"
+   ],
+   "name": "Intel Corporation",
+   "spot": [
+    "INTCB"
+   ],
+   "underlying_symbol": "INTC",
+   "underlying_type": "EQUITY"
+  },
+  "INTWB": {
+   "cmc_slug": "graniteshares-2x-long-intc-etf-tokenized-bstocks",
+   "coin": "INTWB",
+   "futures": [
+    "INTW"
+   ],
+   "name": "GraniteShares 2x Long INTC Daily ETF",
+   "spot": [
+    "INTWB"
+   ],
+   "underlying_symbol": "INTW",
+   "underlying_type": "EQUITY"
+  },
+  "IONQ": {
+   "cmc_slug": "ionq",
+   "coin": "IONQ",
+   "futures": [
+    "IONQ"
+   ],
+   "name": "IonQ, Inc.",
+   "spot": [],
+   "underlying_symbol": "IONQ",
+   "underlying_type": "EQUITY"
+  },
+  "IRENB": {
+   "cmc_slug": "iren-limited-tokenized-bstocks",
+   "coin": "IRENB",
+   "futures": [
+    "IREN"
+   ],
+   "name": "IREN Limited",
+   "spot": [
+    "IRENB"
+   ],
+   "underlying_symbol": "IREN",
+   "underlying_type": "EQUITY"
+  },
+  "IWMB": {
+   "cmc_slug": "ishares-russell-2000-index-fund-tokenized-bstocks",
+   "coin": "IWMB",
+   "futures": [
+    "IWM"
+   ],
+   "name": "iShares Russell 2000 ETF",
+   "spot": [
+    "IWMB"
+   ],
+   "underlying_symbol": "IWM",
+   "underlying_type": "EQUITY"
+  },
+  "JNJ": {
+   "cmc_slug": "jnj",
+   "coin": "JNJ",
+   "futures": [
+    "JNJ"
+   ],
+   "name": "Johnson & Johnson",
+   "spot": [],
+   "underlying_symbol": "JNJ",
+   "underlying_type": "EQUITY"
+  },
+  "JPMB": {
+   "cmc_slug": "jpmorgan-chase-tokenized-bstocks",
+   "coin": "JPMB",
+   "futures": [
+    "JPM"
+   ],
+   "name": "JPMorgan Chase & Co.",
+   "spot": [
+    "JPMB"
+   ],
+   "underlying_symbol": "JPM",
+   "underlying_type": "EQUITY"
+  },
+  "KLAC": {
+   "cmc_slug": "klac",
+   "coin": "KLAC",
+   "futures": [
+    "KLAC"
+   ],
+   "name": "KLA Corporation",
+   "spot": [],
+   "underlying_symbol": "KLAC",
+   "underlying_type": "EQUITY"
+  },
+  "KO": {
+   "cmc_slug": "ko",
+   "coin": "KO",
+   "futures": [
+    "KO"
+   ],
+   "name": "The Coca-Cola Company",
+   "spot": [],
+   "underlying_symbol": "KO",
+   "underlying_type": "EQUITY"
+  },
+  "KODEX200": {
+   "cmc_slug": "kodex200",
+   "coin": "KODEX200",
+   "futures": [
+    "KODEX200"
+   ],
+   "name": "KODEX 200",
+   "spot": [],
+   "underlying_symbol": "069500.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "KORUB": {
+   "cmc_slug": "south-korea-bull-3x-etf-tokenized-bstocks",
+   "coin": "KORUB",
+   "futures": [
+    "KORU"
+   ],
+   "name": "Direxion Daily South Korea Bull 3X Shares",
+   "spot": [
+    "KORUB"
+   ],
+   "underlying_symbol": "KORU",
+   "underlying_type": "EQUITY"
+  },
+  "KSTRB": {
+   "cmc_slug": "kraneshares-star-market-50-etf-tokenized-bstocks",
+   "coin": "KSTRB",
+   "futures": [
+    "KSTR"
+   ],
+   "name": "KraneShares China Technology & Semiconductor STAR 50 Index ETF",
+   "spot": [
+    "KSTRB"
+   ],
+   "underlying_symbol": "KSTR",
+   "underlying_type": "EQUITY"
+  },
+  "KUAISHOU": {
+   "cmc_slug": "kuaishou",
+   "coin": "KUAISHOU",
+   "futures": [
+    "KUAISHOU"
+   ],
+   "name": "Kuaishou Technology",
+   "spot": [],
+   "underlying_symbol": "1024.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "LGELECTRONICS": {
+   "cmc_slug": "lgelectronics",
+   "coin": "LGELECTRONICS",
+   "futures": [
+    "LGELECTRONICS"
+   ],
+   "name": "LG Electronics Inc.",
+   "spot": [],
+   "underlying_symbol": "066570.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "LITEB": {
+   "cmc_slug": "lumentum-tokenized-bstocks",
+   "coin": "LITEB",
+   "futures": [
+    "LITE"
+   ],
+   "name": "Lumentum Holdings Inc.",
+   "spot": [
+    "LITEB"
+   ],
+   "underlying_symbol": "LITE",
+   "underlying_type": "EQUITY"
+  },
+  "LLYB": {
+   "cmc_slug": "eli-lilly-tokenized-bstocks",
+   "coin": "LLYB",
+   "futures": [
+    "LLY"
+   ],
+   "name": "Eli Lilly and Company",
+   "spot": [
+    "LLYB"
+   ],
+   "underlying_symbol": "LLY",
+   "underlying_type": "EQUITY"
+  },
+  "LRCX": {
+   "cmc_slug": "lrcx",
+   "coin": "LRCX",
+   "futures": [
+    "LRCX"
+   ],
+   "name": "Lam Research Corporation",
+   "spot": [],
+   "underlying_symbol": "LRCX",
+   "underlying_type": "EQUITY"
+  },
+  "LYTE": {
+   "cmc_slug": "lyte",
+   "coin": "LYTE",
+   "futures": [
+    "LYTE"
+   ],
+   "name": "Roundhill Photonics & Optics ETF",
+   "spot": [],
+   "underlying_symbol": "LYTE",
+   "underlying_type": "EQUITY"
+  },
+  "MARA": {
+   "cmc_slug": "mara",
+   "coin": "MARA",
+   "futures": [
+    "MARA"
+   ],
+   "name": "MARA Holdings, Inc.",
+   "spot": [],
+   "underlying_symbol": "MARA",
+   "underlying_type": "EQUITY"
+  },
+  "MCD": {
+   "cmc_slug": "mcd",
+   "coin": "MCD",
+   "futures": [
+    "MCD"
+   ],
+   "name": "McDonald's Corporation",
+   "spot": [],
+   "underlying_symbol": "MCD",
+   "underlying_type": "EQUITY"
+  },
+  "MDBB": {
+   "cmc_slug": "mongodb-tokenized-bstocks",
+   "coin": "MDBB",
+   "futures": [
+    "MDB"
+   ],
+   "name": "MongoDB, Inc.",
+   "spot": [
+    "MDBB"
+   ],
+   "underlying_symbol": "MDB",
+   "underlying_type": "EQUITY"
+  },
+  "MDT": {
+   "cmc_slug": "mdt",
+   "coin": "MDT",
+   "futures": [
+    "MDT"
+   ],
+   "name": "Medtronic plc",
+   "spot": [],
+   "underlying_symbol": "MDT",
+   "underlying_type": "EQUITY"
+  },
+  "MEDIATEK": {
+   "cmc_slug": "mediatek",
+   "coin": "MEDIATEK",
+   "futures": [
+    "MEDIATEK"
+   ],
+   "name": "MediaTek Inc.",
+   "spot": [],
+   "underlying_symbol": "2454.TW",
+   "underlying_type": "TW_EQUITY"
+  },
+  "MEITUAN": {
+   "cmc_slug": "meituan",
+   "coin": "MEITUAN",
+   "futures": [
+    "MEITUAN"
+   ],
+   "name": "Meituan",
+   "spot": [],
+   "underlying_symbol": "3690.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "MELIB": {
+   "cmc_slug": "mercadolibre-tokenized-bstocks",
+   "coin": "MELIB",
+   "futures": [
+    "MELI"
+   ],
+   "name": "MercadoLibre, Inc.",
+   "spot": [
+    "MELIB"
+   ],
+   "underlying_symbol": "MELI",
+   "underlying_type": "EQUITY"
+  },
+  "METAB": {
+   "cmc_slug": "meta-tokenized-bstocks",
+   "coin": "METAB",
+   "futures": [
+    "META"
+   ],
+   "name": "Meta Platforms, Inc.",
+   "spot": [
+    "METAB"
+   ],
+   "underlying_symbol": "META",
+   "underlying_type": "EQUITY"
+  },
+  "MINIMAXB": {
+   "cmc_slug": "minimax-group-tokenized-bstocks",
+   "coin": "MINIMAXB",
+   "futures": [
+    "MINIMAX"
+   ],
+   "name": "MiniMax Group Inc.",
+   "spot": [
+    "MINIMAXB"
+   ],
+   "underlying_symbol": "0100.HK",
+   "underlying_type": null
+  },
+  "MOONSHOT": {
+   "cmc_slug": "moonshot",
+   "coin": "MOONSHOT",
+   "futures": [
+    "MOONSHOT"
+   ],
+   "name": "Moonshot AI (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "MOONSHOT",
+   "underlying_type": "PREMARKET"
+  },
+  "MP": {
+   "cmc_slug": "mp",
+   "coin": "MP",
+   "futures": [
+    "MP"
+   ],
+   "name": "MP Materials Corp.",
+   "spot": [],
+   "underlying_symbol": "MP",
+   "underlying_type": "EQUITY"
+  },
+  "MRK": {
+   "cmc_slug": "mrk",
+   "coin": "MRK",
+   "futures": [
+    "MRK"
+   ],
+   "name": "Merck & Co., Inc.",
+   "spot": [],
+   "underlying_symbol": "MRK",
+   "underlying_type": "EQUITY"
+  },
+  "MRNAB": {
+   "cmc_slug": "moderna-tokenized-bstocks",
+   "coin": "MRNAB",
+   "futures": [
+    "MRNA"
+   ],
+   "name": "Moderna, Inc.",
+   "spot": [
+    "MRNAB"
+   ],
+   "underlying_symbol": "MRNA",
+   "underlying_type": "EQUITY"
+  },
+  "MRVLB": {
+   "cmc_slug": "marvell-technology-tokenized-bstocks",
+   "coin": "MRVLB",
+   "futures": [
+    "MRVL"
+   ],
+   "name": "Marvell Technology, Inc.",
+   "spot": [
+    "MRVLB"
+   ],
+   "underlying_symbol": "MRVL",
+   "underlying_type": "EQUITY"
+  },
+  "MSFTB": {
+   "cmc_slug": "microsoft-tokenized-bstocks",
+   "coin": "MSFTB",
+   "futures": [
+    "MSFT"
+   ],
+   "name": "Microsoft Corporation",
+   "spot": [
+    "MSFTB"
+   ],
+   "underlying_symbol": "MSFT",
+   "underlying_type": "EQUITY"
+  },
+  "MSTRB": {
+   "cmc_slug": "strategy-tokenized-bstocks",
+   "coin": "MSTRB",
+   "futures": [
+    "MSTR"
+   ],
+   "name": "Strategy Inc",
+   "spot": [
+    "MSTRB"
+   ],
+   "underlying_symbol": "MSTR",
+   "underlying_type": "EQUITY"
+  },
+  "MSTU": {
+   "cmc_slug": "mstu",
+   "coin": "MSTU",
+   "futures": [
+    "MSTU"
+   ],
+   "name": "T-Rex 2X Long MSTR Daily Target ETF",
+   "spot": [],
+   "underlying_symbol": "MSTU",
+   "underlying_type": "EQUITY"
+  },
+  "MUB": {
+   "cmc_slug": "micron-technology-tokenized-bstocks",
+   "coin": "MUB",
+   "futures": [
+    "MU"
+   ],
+   "name": "Micron Technology, Inc.",
+   "spot": [
+    "MUB"
+   ],
+   "underlying_symbol": "MU",
+   "underlying_type": "EQUITY"
+  },
+  "MUUB": {
+   "cmc_slug": "direxion-mu-bull-2x-etf-tokenized-bstocks",
+   "coin": "MUUB",
+   "futures": [
+    "MUU"
+   ],
+   "name": "Direxion Daily MU Bull 2X Shares",
+   "spot": [
+    "MUUB"
+   ],
+   "underlying_symbol": "MUU",
+   "underlying_type": "EQUITY"
+  },
+  "MVLLB": {
+   "cmc_slug": "graniteshares-2x-long-mrvl-etf-tokenized-bstocks",
+   "coin": "MVLLB",
+   "futures": [
+    "MVLL"
+   ],
+   "name": "GraniteShares 2x Long MRVL Daily ETF",
+   "spot": [
+    "MVLLB"
+   ],
+   "underlying_symbol": "MVLL",
+   "underlying_type": "EQUITY"
+  },
+  "NATGAS": {
+   "cmc_slug": "natgas",
+   "coin": "NATGAS",
+   "futures": [
+    "NATGAS"
+   ],
+   "name": "Natural Gas (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "NATGAS",
+   "underlying_type": "COMMODITY"
+  },
+  "NAVER": {
+   "cmc_slug": "naver",
+   "coin": "NAVER",
+   "futures": [
+    "NAVER"
+   ],
+   "name": "NAVER Corporation",
+   "spot": [],
+   "underlying_symbol": "035420.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "NBISB": {
+   "cmc_slug": "nebius-tokenized-bstocks",
+   "coin": "NBISB",
+   "futures": [
+    "NBIS"
+   ],
+   "name": "Nebius Group N.V.",
+   "spot": [
+    "NBISB"
+   ],
+   "underlying_symbol": "NBIS",
+   "underlying_type": "EQUITY"
+  },
+  "NET": {
+   "cmc_slug": "net",
+   "coin": "NET",
+   "futures": [
+    "NET"
+   ],
+   "name": "Cloudflare, Inc.",
+   "spot": [],
+   "underlying_symbol": "NET",
+   "underlying_type": "EQUITY"
+  },
+  "NFLXB": {
+   "cmc_slug": "netflix-tokenized-bstocks",
+   "coin": "NFLXB",
+   "futures": [
+    "NFLX"
+   ],
+   "name": "Netflix, Inc.",
+   "spot": [
+    "NFLXB"
+   ],
+   "underlying_symbol": "NFLX",
+   "underlying_type": "EQUITY"
+  },
+  "NIO": {
+   "cmc_slug": "nio",
+   "coin": "NIO",
+   "futures": [
+    "NIO"
+   ],
+   "name": "NIO Inc.",
+   "spot": [],
+   "underlying_symbol": "NIO",
+   "underlying_type": "EQUITY"
+  },
+  "NKE": {
+   "cmc_slug": "nke",
+   "coin": "NKE",
+   "futures": [
+    "NKE"
+   ],
+   "name": "NIKE, Inc.",
+   "spot": [],
+   "underlying_symbol": "NKE",
+   "underlying_type": "EQUITY"
+  },
+  "NOKB": {
+   "cmc_slug": "nokia-tokenized-bstocks",
+   "coin": "NOKB",
+   "futures": [
+    "NOK"
+   ],
+   "name": "Nokia Oyj",
+   "spot": [
+    "NOKB"
+   ],
+   "underlying_symbol": "NOK",
+   "underlying_type": "EQUITY"
+  },
+  "NOW": {
+   "cmc_slug": "now",
+   "coin": "NOW",
+   "futures": [
+    "NOW"
+   ],
+   "name": "ServiceNow, Inc.",
+   "spot": [],
+   "underlying_symbol": "NOW",
+   "underlying_type": "EQUITY"
+  },
+  "NUB": {
+   "cmc_slug": "nu-holdings-tokenized-bstocks",
+   "coin": "NUB",
+   "futures": [
+    "NU"
+   ],
+   "name": "Nu Holdings Ltd.",
+   "spot": [
+    "NUB"
+   ],
+   "underlying_symbol": "NU",
+   "underlying_type": "EQUITY"
+  },
+  "NVDAB": {
+   "cmc_slug": "nvidia-tokenized-bstocks",
+   "coin": "NVDAB",
+   "futures": [
+    "NVDA"
+   ],
+   "name": "NVIDIA Corporation",
+   "spot": [
+    "NVDAB"
+   ],
+   "underlying_symbol": "NVDA",
+   "underlying_type": "EQUITY"
+  },
+  "NVDL": {
+   "cmc_slug": "nvdl",
+   "coin": "NVDL",
+   "futures": [
+    "NVDL"
+   ],
+   "name": "GraniteShares 2x Long NVDA Daily ETF",
+   "spot": [],
+   "underlying_symbol": "NVDL",
+   "underlying_type": "EQUITY"
+  },
+  "NVO": {
+   "cmc_slug": "nvo",
+   "coin": "NVO",
+   "futures": [
+    "NVO"
+   ],
+   "name": "Novo Nordisk A/S",
+   "spot": [],
+   "underlying_symbol": "NVO",
+   "underlying_type": "EQUITY"
+  },
+  "OKLO": {
+   "cmc_slug": "oklo",
+   "coin": "OKLO",
+   "futures": [
+    "OKLO"
+   ],
+   "name": "Oklo Inc.",
+   "spot": [],
+   "underlying_symbol": "OKLO",
+   "underlying_type": "EQUITY"
+  },
+  "ONDS": {
+   "cmc_slug": "onds",
+   "coin": "ONDS",
+   "futures": [
+    "ONDS"
+   ],
+   "name": "Ondas Inc.",
+   "spot": [],
+   "underlying_symbol": "ONDS",
+   "underlying_type": "EQUITY"
+  },
+  "OPENAI": {
+   "cmc_slug": "openai",
+   "coin": "OPENAI",
+   "futures": [
+    "OPENAI"
+   ],
+   "name": "OpenAI tokenized stock (PreStocks)",
+   "spot": [],
+   "underlying_symbol": "OPENAI",
+   "underlying_type": "PREMARKET"
+  },
+  "ORCLB": {
+   "cmc_slug": "oracle-tokenized-bstocks",
+   "coin": "ORCLB",
+   "futures": [
+    "ORCL"
+   ],
+   "name": "Oracle Corporation",
+   "spot": [
+    "ORCLB"
+   ],
+   "underlying_symbol": "ORCL",
+   "underlying_type": "EQUITY"
+  },
+  "OURA": {
+   "cmc_slug": "oura",
+   "coin": "OURA",
+   "futures": [
+    "OURA"
+   ],
+   "name": "Oura Inc (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "OURA",
+   "underlying_type": "PREMARKET"
+  },
+  "OXY": {
+   "cmc_slug": "oxy",
+   "coin": "OXY",
+   "futures": [
+    "OXY"
+   ],
+   "name": "Occidental Petroleum Corporation",
+   "spot": [],
+   "underlying_symbol": "OXY",
+   "underlying_type": "EQUITY"
+  },
+  "PANW": {
+   "cmc_slug": "panw",
+   "coin": "PANW",
+   "futures": [
+    "PANW"
+   ],
+   "name": "Palo Alto Networks, Inc.",
+   "spot": [],
+   "underlying_symbol": "PANW",
+   "underlying_type": "EQUITY"
+  },
+  "PATH": {
+   "cmc_slug": "path",
+   "coin": "PATH",
+   "futures": [
+    "PATH"
+   ],
+   "name": "UiPath, Inc.",
+   "spot": [],
+   "underlying_symbol": "PATH",
+   "underlying_type": "EQUITY"
+  },
+  "PAYP": {
+   "cmc_slug": "payp",
+   "coin": "PAYP",
+   "futures": [
+    "PAYP"
+   ],
+   "name": "PayPay Corporation",
+   "spot": [],
+   "underlying_symbol": "PAYP",
+   "underlying_type": "EQUITY"
+  },
+  "PDDB": {
+   "cmc_slug": "pdd-holdings-tokenized-bstocks",
+   "coin": "PDDB",
+   "futures": [
+    "PDD"
+   ],
+   "name": "PDD Holdings Inc.",
+   "spot": [
+    "PDDB"
+   ],
+   "underlying_symbol": "PDD",
+   "underlying_type": "EQUITY"
+  },
+  "PENGB": {
+   "cmc_slug": "penguin-solutions-tokenized-bstocks",
+   "coin": "PENGB",
+   "futures": [
+    "PENG"
+   ],
+   "name": "Penguin Solutions, Inc.",
+   "spot": [
+    "PENGB"
+   ],
+   "underlying_symbol": "PENG",
+   "underlying_type": "EQUITY"
+  },
+  "PFE": {
+   "cmc_slug": "pfe",
+   "coin": "PFE",
+   "futures": [
+    "PFE"
+   ],
+   "name": "Pfizer Inc.",
+   "spot": [],
+   "underlying_symbol": "PFE",
+   "underlying_type": "EQUITY"
+  },
+  "PLTRB": {
+   "cmc_slug": "palantir-tokenized-bstocks",
+   "coin": "PLTRB",
+   "futures": [
+    "PLTR"
+   ],
+   "name": "Palantir Technologies Inc.",
+   "spot": [
+    "PLTRB"
+   ],
+   "underlying_symbol": "PLTR",
+   "underlying_type": "EQUITY"
+  },
+  "POPMART": {
+   "cmc_slug": "popmart",
+   "coin": "POPMART",
+   "futures": [
+    "POPMART"
+   ],
+   "name": "Pop Mart International Group Limited",
+   "spot": [],
+   "underlying_symbol": "9992.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "PYPLB": {
+   "cmc_slug": "paypal-tokenized-bstocks",
+   "coin": "PYPLB",
+   "futures": [
+    "PYPL"
+   ],
+   "name": "PayPal Holdings, Inc.",
+   "spot": [
+    "PYPLB"
+   ],
+   "underlying_symbol": "PYPL",
+   "underlying_type": "EQUITY"
+  },
+  "QCOMB": {
+   "cmc_slug": "qualcomm-tokenized-bstocks",
+   "coin": "QCOMB",
+   "futures": [
+    "QCOM"
+   ],
+   "name": "QUALCOMM Incorporated",
+   "spot": [
+    "QCOMB"
+   ],
+   "underlying_symbol": "QCOM",
+   "underlying_type": "EQUITY"
+  },
+  "QNTX": {
+   "cmc_slug": "qntx",
+   "coin": "QNTX",
+   "futures": [
+    "QNTX"
+   ],
+   "name": "Quantinuum Inc.",
+   "spot": [],
+   "underlying_symbol": "QNT",
+   "underlying_type": "EQUITY"
+  },
+  "QQQB": {
+   "cmc_slug": "invesco-qqq-trust-tokenized-bstocks",
+   "coin": "QQQB",
+   "futures": [
+    "QQQ"
+   ],
+   "name": "Invesco QQQ Trust",
+   "spot": [
+    "QQQB"
+   ],
+   "underlying_symbol": "QQQ",
+   "underlying_type": "EQUITY"
+  },
+  "RAM": {
+   "cmc_slug": "ram",
+   "coin": "RAM",
+   "futures": [
+    "RAM"
+   ],
+   "name": "Roundhill T-REX 2x Long DRAM Daily Target ETF",
+   "spot": [],
+   "underlying_symbol": "RAM",
+   "underlying_type": "EQUITY"
+  },
+  "RDDTB": {
+   "cmc_slug": "reddit-tokenized-bstocks",
+   "coin": "RDDTB",
+   "futures": [
+    "RDDT"
+   ],
+   "name": "Reddit, Inc.",
+   "spot": [
+    "RDDTB"
+   ],
+   "underlying_symbol": "RDDT",
+   "underlying_type": "EQUITY"
+  },
+  "RDW": {
+   "cmc_slug": "rdw",
+   "coin": "RDW",
+   "futures": [
+    "RDW"
+   ],
+   "name": "Redwire Corporation",
+   "spot": [],
+   "underlying_symbol": "RDW",
+   "underlying_type": "EQUITY"
+  },
+  "RIVN": {
+   "cmc_slug": "rivn",
+   "coin": "RIVN",
+   "futures": [
+    "RIVN"
+   ],
+   "name": "Rivian Automotive, Inc.",
+   "spot": [],
+   "underlying_symbol": "RIVN",
+   "underlying_type": "EQUITY"
+  },
+  "RKLBB": {
+   "cmc_slug": "rocket-lab-tokenized-bstocks",
+   "coin": "RKLBB",
+   "futures": [
+    "RKLB"
+   ],
+   "name": "Rocket Lab Corporation",
+   "spot": [
+    "RKLBB"
+   ],
+   "underlying_symbol": "RKLB",
+   "underlying_type": "EQUITY"
+  },
+  "RUM": {
+   "cmc_slug": "rum",
+   "coin": "RUM",
+   "futures": [
+    "RUM"
+   ],
+   "name": "RUM Group Inc.",
+   "spot": [],
+   "underlying_symbol": "RUM",
+   "underlying_type": "EQUITY"
+  },
+  "SAMSUNG": {
+   "cmc_slug": "samsung",
+   "coin": "SAMSUNG",
+   "futures": [
+    "SAMSUNG"
+   ],
+   "name": "Samsung Electronics Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "005930.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "SAMSUNGEM": {
+   "cmc_slug": "samsungem",
+   "coin": "SAMSUNGEM",
+   "futures": [
+    "SAMSUNGEM"
+   ],
+   "name": "Samsung Electro-Mechanics Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "009150.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "SECZB": {
+   "cmc_slug": "securitize-tokenized-bstocks",
+   "coin": "SECZB",
+   "futures": [
+    "SECZ"
+   ],
+   "name": "Securitize Corp.",
+   "spot": [
+    "SECZB"
+   ],
+   "underlying_symbol": "SECZ",
+   "underlying_type": "EQUITY"
+  },
+  "SHAZB": {
+   "cmc_slug": "sharonai-tokenized-bstocks",
+   "coin": "SHAZB",
+   "futures": [
+    "SHAZ"
+   ],
+   "name": "SharonAI Holdings Inc.",
+   "spot": [
+    "SHAZB"
+   ],
+   "underlying_symbol": "SHAZ",
+   "underlying_type": "EQUITY"
+  },
+  "SHOP": {
+   "cmc_slug": "shop",
+   "coin": "SHOP",
+   "futures": [
+    "SHOP"
+   ],
+   "name": "Shopify Inc.",
+   "spot": [],
+   "underlying_symbol": "SHOP",
+   "underlying_type": "EQUITY"
+  },
+  "SKDDB": {
+   "cmc_slug": "graniteshares-2x-short-sk-hynix-daily-etf-tokenized-bstocks",
+   "coin": "SKDDB",
+   "futures": [
+    "SKDD"
+   ],
+   "name": "GraniteShares 2x Short SK Hynix Daily ETF",
+   "spot": [
+    "SKDDB"
+   ],
+   "underlying_symbol": "SKDD",
+   "underlying_type": "EQUITY"
+  },
+  "SKHYB": {
+   "cmc_slug": "sk-hynix-tokenized-bstocks",
+   "coin": "SKHYB",
+   "futures": [
+    "SKHY"
+   ],
+   "name": "SK hynix Inc.",
+   "spot": [
+    "SKHYB"
+   ],
+   "underlying_symbol": "SKHY",
+   "underlying_type": "EQUITY"
+  },
+  "SKHYNIX": {
+   "cmc_slug": "skhynix",
+   "coin": "SKHYNIX",
+   "futures": [
+    "SKHYNIX"
+   ],
+   "name": "SK hynix Inc.",
+   "spot": [],
+   "underlying_symbol": "000660.KS",
+   "underlying_type": "KR_EQUITY"
+  },
+  "SKUUB": {
+   "cmc_slug": "graniteshares-2x-long-sk-hynix-daily-etf-tokenized-bstocks",
+   "coin": "SKUUB",
+   "futures": [
+    "SKUU"
+   ],
+   "name": "Graniteshares 2x Long SK Hynix Daily ETF",
+   "spot": [
+    "SKUUB"
+   ],
+   "underlying_symbol": "SKUU",
+   "underlying_type": "EQUITY"
+  },
+  "SMCIB": {
+   "cmc_slug": "super-micro-computer-tokenized-bstocks",
+   "coin": "SMCIB",
+   "futures": [
+    "SMCI"
+   ],
+   "name": "Super Micro Computer, Inc.",
+   "spot": [
+    "SMCIB"
+   ],
+   "underlying_symbol": "SMCI",
+   "underlying_type": "EQUITY"
+  },
+  "SMHB": {
+   "cmc_slug": "vaneck-semiconductor-etf-tokenized-bstocks",
+   "coin": "SMHB",
+   "futures": [
+    "SMH"
+   ],
+   "name": "VanEck Semiconductor ETF",
+   "spot": [
+    "SMHB"
+   ],
+   "underlying_symbol": "SMH",
+   "underlying_type": "EQUITY"
+  },
+  "SMR": {
+   "cmc_slug": "smr",
+   "coin": "SMR",
+   "futures": [
+    "SMR"
+   ],
+   "name": "NuScale Power Corporation",
+   "spot": [],
+   "underlying_symbol": "SMR",
+   "underlying_type": "EQUITY"
+  },
+  "SNDKB": {
+   "cmc_slug": "sandisk-tokenized-bstocks",
+   "coin": "SNDKB",
+   "futures": [
+    "SNDK"
+   ],
+   "name": "Sandisk Corporation",
+   "spot": [
+    "SNDKB"
+   ],
+   "underlying_symbol": "SNDK",
+   "underlying_type": "EQUITY"
+  },
+  "SNOW": {
+   "cmc_slug": "snow",
+   "coin": "SNOW",
+   "futures": [
+    "SNOW"
+   ],
+   "name": "Snowflake Inc.",
+   "spot": [],
+   "underlying_symbol": "SNOW",
+   "underlying_type": "EQUITY"
+  },
+  "SNPS": {
+   "cmc_slug": "snps",
+   "coin": "SNPS",
+   "futures": [
+    "SNPS"
+   ],
+   "name": "Synopsys, Inc.",
+   "spot": [],
+   "underlying_symbol": "SNPS",
+   "underlying_type": "EQUITY"
+  },
+  "SNXXB": {
+   "cmc_slug": "tradr-2x-long-sndk-etf-tokenized-bstocks",
+   "coin": "SNXXB",
+   "futures": [
+    "SNXX"
+   ],
+   "name": "Tradr 2X Long Sndk Daily ETF",
+   "spot": [
+    "SNXXB"
+   ],
+   "underlying_symbol": "SNXX",
+   "underlying_type": "EQUITY"
+  },
+  "SOFI": {
+   "cmc_slug": "sofi",
+   "coin": "SOFI",
+   "futures": [
+    "SOFI"
+   ],
+   "name": "SoFi Technologies, Inc.",
+   "spot": [],
+   "underlying_symbol": "SOFI",
+   "underlying_type": "EQUITY"
+  },
+  "SONY": {
+   "cmc_slug": "sony",
+   "coin": "SONY",
+   "futures": [
+    "SONY"
+   ],
+   "name": "Sony Group Corporation",
+   "spot": [],
+   "underlying_symbol": "SONY",
+   "underlying_type": "EQUITY"
+  },
+  "SOXLB": {
+   "cmc_slug": "semicon-bull-3x-etf-tokenized-bstocks",
+   "coin": "SOXLB",
+   "futures": [
+    "SOXL"
+   ],
+   "name": "Direxion Daily Semiconductor Bull 3X Shares",
+   "spot": [
+    "SOXLB"
+   ],
+   "underlying_symbol": "SOXL",
+   "underlying_type": "EQUITY"
+  },
+  "SOXSB": {
+   "cmc_slug": "direxion-semiconductor-bear-3x-etf-tokenized-bstocks",
+   "coin": "SOXSB",
+   "futures": [
+    "SOXS"
+   ],
+   "name": "Direxion Daily Semiconductor Bear 3X Shares",
+   "spot": [
+    "SOXSB"
+   ],
+   "underlying_symbol": "SOXS",
+   "underlying_type": "EQUITY"
+  },
+  "SOXXB": {
+   "cmc_slug": "ishares-semiconductor-etf-tokenized-bstocks",
+   "coin": "SOXXB",
+   "futures": [
+    "SOXX"
+   ],
+   "name": "iShares Semiconductor ETF",
+   "spot": [
+    "SOXXB"
+   ],
+   "underlying_symbol": "SOXX",
+   "underlying_type": "EQUITY"
+  },
+  "SPCXB": {
+   "cmc_slug": "spacex-tokenized-bstocks",
+   "coin": "SPCXB",
+   "futures": [
+    "SPCX"
+   ],
+   "name": "Space Exploration Technologies Corp.",
+   "spot": [
+    "SPCXB"
+   ],
+   "underlying_symbol": "SPCX",
+   "underlying_type": "EQUITY"
+  },
+  "SPYB": {
+   "cmc_slug": "state-street-spdr-sp-500-etf-tokenized-bstocks",
+   "coin": "SPYB",
+   "futures": [
+    "SPY"
+   ],
+   "name": "State Street SPDR S&P 500 ETF Trust",
+   "spot": [
+    "SPYB"
+   ],
+   "underlying_symbol": "SPY",
+   "underlying_type": "EQUITY"
+  },
+  "SQQQB": {
+   "cmc_slug": "proshares-ultrapro-short-qqq-tokenized-bstocks",
+   "coin": "SQQQB",
+   "futures": [
+    "SQQQ"
+   ],
+   "name": "ProShares UltraPro Short QQQ",
+   "spot": [
+    "SQQQB"
+   ],
+   "underlying_symbol": "SQQQ",
+   "underlying_type": "EQUITY"
+  },
+  "STM": {
+   "cmc_slug": "stm",
+   "coin": "STM",
+   "futures": [
+    "STM"
+   ],
+   "name": "STMicroelectronics N.V.",
+   "spot": [],
+   "underlying_symbol": "STM",
+   "underlying_type": "EQUITY"
+  },
+  "STRC": {
+   "cmc_slug": "strc",
+   "coin": "STRC",
+   "futures": [
+    "STRC"
+   ],
+   "name": "Strategy Inc",
+   "spot": [],
+   "underlying_symbol": "STRC",
+   "underlying_type": "EQUITY"
+  },
+  "STXX": {
+   "cmc_slug": "stxx",
+   "coin": "STXX",
+   "futures": [
+    "STXX"
+   ],
+   "name": "Tradr 2X Long STX Daily ETF",
+   "spot": [],
+   "underlying_symbol": "STXX",
+   "underlying_type": "EQUITY"
+  },
+  "TBT": {
+   "cmc_slug": "tbt",
+   "coin": "TBT",
+   "futures": [
+    "TBT"
+   ],
+   "name": "ProShares UltraShort 20+ Year Treasury",
+   "spot": [],
+   "underlying_symbol": "TBT",
+   "underlying_type": "EQUITY"
+  },
+  "TEAM": {
+   "cmc_slug": "team",
+   "coin": "TEAM",
+   "futures": [
+    "TEAM"
+   ],
+   "name": "Atlassian Corporation",
+   "spot": [],
+   "underlying_symbol": "TEAM",
+   "underlying_type": "EQUITY"
+  },
+  "TEM": {
+   "cmc_slug": "tem",
+   "coin": "TEM",
+   "futures": [
+    "TEM"
+   ],
+   "name": "Tempus AI, Inc.",
+   "spot": [],
+   "underlying_symbol": "TEM",
+   "underlying_type": "EQUITY"
+  },
+  "TENCENTB": {
+   "cmc_slug": "tencent-holdings-tokenized-bstocks",
+   "coin": "TENCENTB",
+   "futures": [
+    "TENCENT"
+   ],
+   "name": "Tencent Holdings Limited",
+   "spot": [
+    "TENCENTB"
+   ],
+   "underlying_symbol": "0700.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "TER": {
+   "cmc_slug": "ter",
+   "coin": "TER",
+   "futures": [
+    "TER"
+   ],
+   "name": "Teradyne, Inc.",
+   "spot": [],
+   "underlying_symbol": "TER",
+   "underlying_type": "EQUITY"
+  },
+  "TMFB": {
+   "cmc_slug": "direxion-daily-20-year-treasury-bull-3x-etf-tokenized-bstocks",
+   "coin": "TMFB",
+   "futures": [
+    "TMF"
+   ],
+   "name": "Direxion Daily 20+ Year Treasury Bull 3X Shares",
+   "spot": [
+    "TMFB"
+   ],
+   "underlying_symbol": "TMF",
+   "underlying_type": "EQUITY"
+  },
+  "TQQQB": {
+   "cmc_slug": "proshares-ultrapro-qqq-tokenized-bstocks",
+   "coin": "TQQQB",
+   "futures": [
+    "TQQQ"
+   ],
+   "name": "ProShares UltraPro QQQ",
+   "spot": [
+    "TQQQB"
+   ],
+   "underlying_symbol": "TQQQ",
+   "underlying_type": "EQUITY"
+  },
+  "TSLAB": {
+   "cmc_slug": "tesla-tokenized-bstocks",
+   "coin": "TSLAB",
+   "futures": [
+    "TSLA"
+   ],
+   "name": "Tesla, Inc.",
+   "spot": [
+    "TSLAB"
+   ],
+   "underlying_symbol": "TSLA",
+   "underlying_type": "EQUITY"
+  },
+  "TSLL": {
+   "cmc_slug": "tsll",
+   "coin": "TSLL",
+   "futures": [
+    "TSLL"
+   ],
+   "name": "Direxion Daily TSLA Bull 2X Shares",
+   "spot": [],
+   "underlying_symbol": "TSLL",
+   "underlying_type": "EQUITY"
+  },
+  "TSMB": {
+   "cmc_slug": "tsmc-tokenized-bstocks",
+   "coin": "TSMB",
+   "futures": [
+    "TSM"
+   ],
+   "name": "Taiwan Semiconductor Manufacturing Company Limited",
+   "spot": [
+    "TSMB"
+   ],
+   "underlying_symbol": "TSM",
+   "underlying_type": "EQUITY"
+  },
+  "TTWOB": {
+   "cmc_slug": "take-two-interactive-software-inc-tokenized-bstocks",
+   "coin": "TTWOB",
+   "futures": [
+    "TTWO"
+   ],
+   "name": "Take-Two Interactive Software, Inc.",
+   "spot": [
+    "TTWOB"
+   ],
+   "underlying_symbol": "TTWO",
+   "underlying_type": "EQUITY"
+  },
+  "TWST": {
+   "cmc_slug": "twst",
+   "coin": "TWST",
+   "futures": [
+    "TWST"
+   ],
+   "name": "Twist Bioscience Corporation",
+   "spot": [],
+   "underlying_symbol": "TWST",
+   "underlying_type": "EQUITY"
+  },
+  "TXN": {
+   "cmc_slug": "txn",
+   "coin": "TXN",
+   "futures": [
+    "TXN"
+   ],
+   "name": "Texas Instruments Incorporated",
+   "spot": [],
+   "underlying_symbol": "TXN",
+   "underlying_type": "EQUITY"
+  },
+  "TZA": {
+   "cmc_slug": "tza",
+   "coin": "TZA",
+   "futures": [
+    "TZA"
+   ],
+   "name": "Direxion Daily Small Cap Bear 3X Shares",
+   "spot": [],
+   "underlying_symbol": "TZA",
+   "underlying_type": "EQUITY"
+  },
+  "UBER": {
+   "cmc_slug": "uber",
+   "coin": "UBER",
+   "futures": [
+    "UBER"
+   ],
+   "name": "Uber Technologies, Inc.",
+   "spot": [],
+   "underlying_symbol": "UBER",
+   "underlying_type": "EQUITY"
+  },
+  "UNH": {
+   "cmc_slug": "unh",
+   "coin": "UNH",
+   "futures": [
+    "UNH"
+   ],
+   "name": "UnitedHealth Group Incorporated",
+   "spot": [],
+   "underlying_symbol": "UNH",
+   "underlying_type": "EQUITY"
+  },
+  "UNITREE": {
+   "cmc_slug": "unitree",
+   "coin": "UNITREE",
+   "futures": [
+    "UNITREE"
+   ],
+   "name": "Yushu Technology Co (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "UNITREE",
+   "underlying_type": "CN_EQUITY"
+  },
+  "URNM": {
+   "cmc_slug": "urnm",
+   "coin": "URNM",
+   "futures": [
+    "URNM"
+   ],
+   "name": "Sprott Uranium Miners ETF",
+   "spot": [],
+   "underlying_symbol": "URNM",
+   "underlying_type": "EQUITY"
+  },
+  "USARB": {
+   "cmc_slug": "usa-rare-earth-tokenized-bstocks",
+   "coin": "USARB",
+   "futures": [
+    "USAR"
+   ],
+   "name": "USA Rare Earth, Inc.",
+   "spot": [
+    "USARB"
+   ],
+   "underlying_symbol": "USAR",
+   "underlying_type": "EQUITY"
+  },
+  "USDBRL": {
+   "cmc_slug": "usdbrl",
+   "coin": "USDBRL",
+   "futures": [
+    "USDBRL"
+   ],
+   "name": "1 US Dollar (USD) to Brazil Real (BRL) (Derivatives)",
+   "spot": [],
+   "underlying_symbol": "USDBRL",
+   "underlying_type": "FX"
+  },
+  "USDEX": {
+   "cmc_slug": "usdex",
+   "coin": "USDEX",
+   "futures": [
+    "USDEX"
+   ],
+   "name": "eToro United States Dollar",
+   "spot": [],
+   "underlying_symbol": "USDEX",
+   "underlying_type": "EQUITY"
+  },
+  "UVXYB": {
+   "cmc_slug": "proshares-ultra-vix-short-term-futures-etf-tokenized-bstocks",
+   "coin": "UVXYB",
+   "futures": [
+    "UVXY"
+   ],
+   "name": "ProShares Ultra VIX Short-Term Futures ETF",
+   "spot": [
+    "UVXYB"
+   ],
+   "underlying_symbol": "UVXY",
+   "underlying_type": "EQUITY"
+  },
+  "V": {
+   "cmc_slug": "v",
+   "coin": "V",
+   "futures": [
+    "V"
+   ],
+   "name": "Visa Inc.",
+   "spot": [],
+   "underlying_symbol": "V",
+   "underlying_type": "EQUITY"
+  },
+  "VKTX": {
+   "cmc_slug": "vktx",
+   "coin": "VKTX",
+   "futures": [
+    "VKTX"
+   ],
+   "name": "Viking Therapeutics, Inc.",
+   "spot": [],
+   "underlying_symbol": "VKTX",
+   "underlying_type": "EQUITY"
+  },
+  "VRT": {
+   "cmc_slug": "vrt",
+   "coin": "VRT",
+   "futures": [
+    "VRT"
+   ],
+   "name": "Vertiv Holdings Co",
+   "spot": [],
+   "underlying_symbol": "VRT",
+   "underlying_type": "EQUITY"
+  },
+  "VSTB": {
+   "cmc_slug": "vistra-corp-tokenized-bstocks",
+   "coin": "VSTB",
+   "futures": [
+    "VST"
+   ],
+   "name": "Vistra Corp.",
+   "spot": [
+    "VSTB"
+   ],
+   "underlying_symbol": "VST",
+   "underlying_type": "EQUITY"
+  },
+  "WDCB": {
+   "cmc_slug": "western-digital-tokenized-bstocks",
+   "coin": "WDCB",
+   "futures": [
+    "WDC"
+   ],
+   "name": "Western Digital Corporation",
+   "spot": [
+    "WDCB"
+   ],
+   "underlying_symbol": "WDC",
+   "underlying_type": "EQUITY"
+  },
+  "WENB": {
+   "cmc_slug": "wendys-tokenized-bstocks",
+   "coin": "WENB",
+   "futures": [
+    "WEN"
+   ],
+   "name": "The Wendy's Company",
+   "spot": [
+    "WENB"
+   ],
+   "underlying_symbol": "WEN",
+   "underlying_type": "EQUITY"
+  },
+  "WMT": {
+   "cmc_slug": "wmt",
+   "coin": "WMT",
+   "futures": [
+    "WMT"
+   ],
+   "name": "Walmart Inc.",
+   "spot": [],
+   "underlying_symbol": "WMT",
+   "underlying_type": "EQUITY"
+  },
+  "XAG": {
+   "cmc_slug": "xag",
+   "coin": "XAG",
+   "futures": [
+    "XAG"
+   ],
+   "name": "Silver Futures",
+   "spot": [],
+   "underlying_symbol": "SI=F",
+   "underlying_type": "COMMODITY"
+  },
+  "XAU": {
+   "cmc_slug": "xau",
+   "coin": "XAU",
+   "futures": [
+    "XAU"
+   ],
+   "name": "Gold Futures",
+   "spot": [],
+   "underlying_symbol": "GC=F",
+   "underlying_type": "COMMODITY"
+  },
+  "XBI": {
+   "cmc_slug": "xbi",
+   "coin": "XBI",
+   "futures": [
+    "XBI"
+   ],
+   "name": "State Street SPDR S&P Biotech ETF",
+   "spot": [],
+   "underlying_symbol": "XBI",
+   "underlying_type": "EQUITY"
+  },
+  "XIAOMI": {
+   "cmc_slug": "xiaomi",
+   "coin": "XIAOMI",
+   "futures": [
+    "XIAOMI"
+   ],
+   "name": "Xiaomi Corporation",
+   "spot": [],
+   "underlying_symbol": "1810.HK",
+   "underlying_type": "HK_EQUITY"
+  },
+  "XLE": {
+   "cmc_slug": "xle",
+   "coin": "XLE",
+   "futures": [
+    "XLE"
+   ],
+   "name": "State Street Energy Select Sector SPDR ETF",
+   "spot": [],
+   "underlying_symbol": "XLE",
+   "underlying_type": "EQUITY"
+  },
+  "XOM": {
+   "cmc_slug": "xom",
+   "coin": "XOM",
+   "futures": [
+    "XOM"
+   ],
+   "name": "ExxonMobil Holdings Corporation",
+   "spot": [],
+   "underlying_symbol": "XOM",
+   "underlying_type": "EQUITY"
+  },
+  "XPD": {
+   "cmc_slug": "xpd",
+   "coin": "XPD",
+   "futures": [
+    "XPD"
+   ],
+   "name": "Palladium Futures",
+   "spot": [],
+   "underlying_symbol": "PA=F",
+   "underlying_type": "COMMODITY"
+  },
+  "XPT": {
+   "cmc_slug": "xpt",
+   "coin": "XPT",
+   "futures": [
+    "XPT"
+   ],
+   "name": "Platinum Futures",
+   "spot": [],
+   "underlying_symbol": "PL=F",
+   "underlying_type": "COMMODITY"
+  },
+  "ZCSH": {
+   "cmc_slug": "zcsh",
+   "coin": "ZCSH",
+   "futures": [
+    "ZCSH"
+   ],
+   "name": "The Zcash ETF",
+   "spot": [],
+   "underlying_symbol": "ZCSH",
+   "underlying_type": "EQUITY"
+  },
+  "ZHIPUB": {
+   "cmc_slug": "zai-tokenized-bstocks",
+   "coin": "ZHIPUB",
+   "futures": [
+    "ZHIPU"
+   ],
+   "name": "Z.AI Co., Ltd.",
+   "spot": [
+    "ZHIPUB"
+   ],
+   "underlying_symbol": "2513.HK",
+   "underlying_type": null
+  },
+  "ZHONGJI": {
+   "cmc_slug": "zhongji",
+   "coin": "ZHONGJI",
+   "futures": [
+    "ZHONGJI"
+   ],
+   "name": "Zhongji Innolight Co., Ltd.",
+   "spot": [],
+   "underlying_symbol": "300308.SZ",
+   "underlying_type": "HK_EQUITY"
+  },
+  "ZMB": {
+   "cmc_slug": "zoom-tokenized-bstocks",
+   "coin": "ZMB",
+   "futures": [
+    "ZM"
+   ],
+   "name": "Zoom Communications, Inc.",
+   "spot": [
+    "ZMB"
+   ],
+   "underlying_symbol": "ZM",
+   "underlying_type": "EQUITY"
+  },
+  "ZS": {
+   "cmc_slug": "zs",
+   "coin": "ZS",
+   "futures": [
+    "ZS"
+   ],
+   "name": "Zscaler, Inc.",
+   "spot": [],
+   "underlying_symbol": "ZS",
+   "underlying_type": "EQUITY"
+  }
+ },
+ "version": 1
+}

@@ -4,6 +4,7 @@ import logging
 import time
 from typing import Any
 import aiohttp
+from urllib.parse import urlsplit
 from .models import Kline
 
 network_log = logging.getLogger("network")
@@ -26,13 +27,21 @@ class BinanceClient:
         self.current_ws_ip: str | None = None
         self.rest_headers: dict[str, str] | None = None
         self.ws_headers: dict[str, str] | None = None
+        self.ws_host, self.ws_port, self.ws_path = self._ws_endpoint(ws_url)
         if direct_ip:
             self.rest_url = f"https://{direct_ip}"
             self.rest_headers = {"Host": "api.binance.com"}
         if direct_ws_ip or direct_ip:
-            self.ws_url = f"wss://{direct_ws_ip or direct_ip}:9443/stream"
-            self.ws_headers = {"Host": "stream.binance.com"}
+            self.ws_url = f"wss://{direct_ws_ip or direct_ip}:{self.ws_port}{self.ws_path}"
+            self.ws_headers = {"Host": self.ws_host}
         self.session: aiohttp.ClientSession | None = None
+
+    @staticmethod
+    def _ws_endpoint(url: str) -> tuple[str, int, str]:
+        """Keep the Host/port/path from WS_URL so direct-IP mode works for any WS host (e.g. :443)."""
+        parsed = urlsplit(url)
+        default_port = 443 if parsed.scheme == "wss" else 80
+        return parsed.hostname or "stream.binance.com", parsed.port or default_port, parsed.path or "/stream"
 
     async def select_best_ip(self) -> bool:
         if not self.rest_ips and not self.ws_ips:
@@ -56,8 +65,8 @@ class BinanceClient:
             websocket = None
             try:
                 websocket = await self.session.ws_connect(
-                    f"wss://{ip}:9443/ws/btcusdt@aggTrade",
-                    headers={"Host": "stream.binance.com"},
+                    f"wss://{ip}:{self.ws_port}/ws/btcusdt@aggTrade",
+                    headers={"Host": self.ws_host},
                     ssl=False,
                     timeout=self.ip_ping_timeout,
                     heartbeat=None,
@@ -86,12 +95,12 @@ class BinanceClient:
             return selected, latency, selected != current, available
 
         rest_ip, rest_latency, rest_changed, rest_available = await select(self.rest_ips, "api.binance.com", self.current_rest_ip)
-        ws_ip, ws_latency, ws_changed, ws_available = await select(self.ws_ips, "stream.binance.com", self.current_ws_ip)
+        ws_ip, ws_latency, ws_changed, ws_available = await select(self.ws_ips, self.ws_host, self.current_ws_ip)
         self.current_rest_ip, self.current_ws_ip = rest_ip, ws_ip
         if rest_ip:
             self.rest_url, self.rest_headers = f"https://{rest_ip}", {"Host": "api.binance.com"}
         if ws_ip:
-            self.ws_url, self.ws_headers = f"wss://{ws_ip}:9443/stream", {"Host": "stream.binance.com"}
+            self.ws_url, self.ws_headers = f"wss://{ws_ip}:{self.ws_port}{self.ws_path}", {"Host": self.ws_host}
         network_log.info("selected REST IP=%s latency=%s candidates=%s; WS IP=%s latency=%s candidates=%s", rest_ip, round(rest_latency * 1000, 1) if rest_latency else None, [(ip, round(latency * 1000, 1)) for ip, latency in rest_available], ws_ip, round(ws_latency * 1000, 1) if ws_latency else None, [(ip, round(latency * 1000, 1)) for ip, latency in ws_available])
         network_log.info("IP latency probe completed REST=%s WS=%s", rest_ip or "domain", ws_ip or "domain")
         return rest_changed or ws_changed
