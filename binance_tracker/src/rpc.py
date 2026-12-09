@@ -1,8 +1,40 @@
-import sys, io, urllib.parse, threading, traceback, struct, base64, hashlib, socket, logging, asyncio, textwrap, inspect, ast
+import sys, io, urllib.parse, threading, traceback, struct, base64, hashlib, socket, logging, asyncio, textwrap, inspect, ast, queue
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from socketserver import ThreadingMixIn
 
 _stdout_lock = threading.Lock()
+
+# 控制台写(print)在 Windows 控制台被“选中文本/暂停输出”时会永久阻塞。这些 print 原先跑在
+# 事件循环/RPC 线程上，一旦阻塞会连带冻住整条服务。这里统一改为后台线程 + 有界队列，
+# 队列满直接丢弃，调用方永不阻塞。
+_console_queue = queue.Queue(maxsize=2000)
+_console_thread = None
+# 固定用启动时的 stdout：RPC 执行期间会把 sys.stdout 临时换成 StringIO，后台线程若用
+# 当前的 sys.stdout 会把日志混进别人的 RPC 响应里。
+_real_stdout = sys.stdout
+
+
+def _console_writer():
+    while True:
+        line = _console_queue.get()
+        if line is None:
+            return
+        try:
+            print(line, file=_real_stdout, flush=True)
+        except Exception:
+            pass
+
+
+def async_print(line):
+    """非阻塞地往控制台写一行；控制台卡住时只会阻塞后台线程。"""
+    global _console_thread
+    try:
+        if _console_thread is None or not _console_thread.is_alive():
+            _console_thread = threading.Thread(target=_console_writer, name='rpc-console', daemon=True)
+            _console_thread.start()
+        _console_queue.put_nowait(line)
+    except Exception:
+        pass
 
 def get_bmp_bytes(rgb=None, size=(16, 16)):
     if not rgb: rgb = (255, 0, 0)
@@ -136,7 +168,7 @@ class RPCRequestHandler(BaseHTTPRequestHandler):
     main_loop = None  # 记录主线程的 event loop
     
     def log_message(self, format, *args):
-        print(f"[RPC] {stime()[12:]}  {self.client_address[0]}:{self.client_address[1]} {format % args}")
+        async_print(f"[RPC] {stime()[12:]}  {self.client_address[0]}:{self.client_address[1]} {format % args}")
         
     def do_GET(self):
         websocket_path = self.path.split('?', 1)[0]
@@ -185,7 +217,7 @@ class RPCRequestHandler(BaseHTTPRequestHandler):
         except (ConnectionError, BrokenPipeError, socket.error):
             pass
         except Exception:
-            traceback.print_exc()
+            async_print(traceback.format_exc())
         finally:
             websocket.close()
             
@@ -367,7 +399,7 @@ def start_rpc_server(port=1133, key='', ip='0.0.0.0', globals=None, locals=None,
     thread = threading.Thread(target=server.serve_forever, name='RPC_Server', daemon=daemon)
     thread.start()
     server.thread = thread
-    print(f"[RPC] {stime()} server at http://{ip}:{port}/{key}")
+    async_print(f"[RPC] {stime()} server at http://{ip}:{port}/{key}")
     return server
 
 def qpsu(url="http://192.168.1.100/D%3A/test/qpsu.zip",write_to=''):

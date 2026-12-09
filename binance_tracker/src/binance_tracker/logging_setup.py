@@ -1,6 +1,10 @@
 import logging
+import queue
 from pathlib import Path
-from logging.handlers import RotatingFileHandler
+from logging.handlers import QueueHandler, QueueListener, RotatingFileHandler
+
+# 控制台 handler 只在后台线程里写；事件循环线程写日志时只入队，永远不会被控制台阻塞。
+_console_listener = None
 
 
 class SafeRotatingFileHandler(RotatingFileHandler):
@@ -15,7 +19,18 @@ class SafeRotatingFileHandler(RotatingFileHandler):
                 self.stream = self._open()
 
 
+class DropQueueHandler(QueueHandler):
+    """队列满时丢弃记录，保证 enqueue 永不阻塞（控制台被暂停时不能反压业务线程）。"""
+
+    def enqueue(self, record: logging.LogRecord) -> None:
+        try:
+            self.queue.put_nowait(record)
+        except queue.Full:
+            pass
+
+
 def setup_logging(log_dir: str, max_bytes: int = 10 * 1024 * 1024, backup_count: int = 5) -> None:
+    global _console_listener
     root = logging.getLogger()
     root.setLevel(logging.INFO)
     Path(log_dir).mkdir(parents=True, exist_ok=True)
@@ -35,12 +50,22 @@ def setup_logging(log_dir: str, max_bytes: int = 10 * 1024 * 1024, backup_count:
         logger.propagate = False
         logger.addHandler(error_handler if name == "error" else file_handler(name))
 
+    # 控制台输出走“有界队列 + 后台线程”：Windows 控制台在选中文本/暂停输出(Ctrl+S)时
+    # 写操作会永久阻塞，之前就在事件循环线程里同步写，直接冻住行情主流程(tick_seconds=1277)。
+    # 现在业务线程只入队，队列满则丢弃，绝不反压到事件循环。
     console = logging.StreamHandler()
     console.setLevel(logging.INFO)
     console.setFormatter(formatter)
-    logging.getLogger("app").addHandler(console)
-    root.addHandler(console)
+    console_queue = queue.Queue(maxsize=10000)
+    console_router = DropQueueHandler(console_queue)
+    console_router.setFormatter(logging.Formatter("%(message)s"))
+    if _console_listener is None:
+        _console_listener = QueueListener(console_queue, console, respect_handler_level=True)
+        _console_listener.start()
+    logging.getLogger("app").addHandler(console_router)
+    # 文件 handler 先于 QueueHandler：QueueHandler.prepare() 会就地改写 record。
     root.addHandler(error_handler)
+    root.addHandler(console_router)
 
 
 def setup_symbol_mismatch_logging(log_dir: str, symbol: str, max_bytes: int = 10 * 1024 * 1024, backup_count: int = 5) -> logging.Logger:

@@ -104,6 +104,8 @@ export default {
       crosshairBar: null, contextMenu: null, drilling: false, drillTarget: null,
       // URL time anchor (ms): shared deep link to a specific bar; focusTarget is one-shot after each snapshot
       urlTime: Number(window.__INITIAL_TIME__) || 0, focusTarget: Number(window.__INITIAL_TIME__) || 0, urlSyncTimer: null, urlSyncLockUntil: 0,
+      // barsKey: 当前 bars 属于哪个 symbol:interval；快照只与同 key 的历史窗口合并
+      barsKey: '', focusSeq: 0,
       tickerSortKey: 'pct', tickerSortDesc: true,
       tickerSortOptions: [
         { key: 'pct', label: '涨跌幅', hint: '按 24h 涨跌幅绝对值排序（再点切换正/倒序）' },
@@ -728,20 +730,31 @@ export default {
       fallback = setTimeout(doLocate, 500);
       this.chart.subscribeAction(ActionType.OnDataReady, doLocate);
     },
-    focusOnTime() {
-      const timestamp = this.focusTarget;
+    focusOnTime(target = this.focusTarget) {
+      const timestamp = Number(target) || 0;
       if (!timestamp) return;
+      const symbol = this.symbol;
+      const interval = this.interval;
+      const seq = ++this.focusSeq;
       // One REST page (up to 1000 bars) ending ~500 bars AFTER the anchor: after scrollToTimestamp
       // the target sits at the right edge with newer bars off-screen, so the chart's right-edge
       // (Backward) paging does NOT auto-chain all the way to live (that storm froze the page on 1s).
       const step = this.intervalStep() || 32 * 86400000;
       const endTime = timestamp + 500 * step;
-      const expression = `chart_history(p,symbol='${this.symbol}',interval='${this.interval}',end_time=${endTime},limit=1000)`;
+      const expression = `chart_history(p,symbol='${symbol}',interval='${interval}',end_time=${endTime},limit=1000)`;
       const url = `/r=${encodeURIComponent(expression)}`;
-      this.log('focus-window-request', { url, target: timestamp });
+      this.log('focus-window-request', { url, target: timestamp, seq });
       fetch(url).then((response) => response.json().then((data) => ({ response, data }))).then(({ response, data }) => {
         if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
-        if (this.focusTarget !== timestamp) return;
+        // 只在“标的/周期已切换”或“有更晚的定位请求”时放弃，并发快照不再静默吞掉窗口。
+        if (this.focusSeq !== seq) {
+          this.setFootLog(`锚点定位被更晚的定位请求取代，已忽略 ${this.formatTime(timestamp)}`, true);
+          return;
+        }
+        if (this.symbol !== symbol || this.interval !== interval) {
+          this.setFootLog(`锚点定位已取消（当前已是 ${this.symbol} ${this.interval}）`, true);
+          return;
+        }
         const history = (data.bars || [])
           .map((bar) => this.toChartBar(bar))
           .filter((bar) => Number.isFinite(bar.timestamp))
@@ -750,6 +763,7 @@ export default {
         // Replace, do NOT merge the live snapshot tail: otherwise a far-future last bar would
         // break right-edge (backward) paging. Both directions page from this window.
         this.bars = history;
+        this.barsKey = `${symbol}:${interval}`;
         this.chartGeneration += 1;
         this.pendingHistory = null;
         this.requestedHistory = new Set();
@@ -760,13 +774,17 @@ export default {
         this.chart.applyNewData(this.bars);
         this.updateAxisMode();
         this.locateAfterReady(timestamp);
-        this.focusTarget = 0;
-        this.setFootLog(`已定位到 ${this.formatTime(timestamp)}（URL time 锚点 · ${this.interval}，左右拖动可连续加载历史）`, false);
+        // focusTarget 已在 snapshot 到达时消费，这里不再清零（否则并发快照会吃掉窗口）。
+        this.setFootLog(`已定位到 ${this.formatTime(timestamp)}（URL time 锚点 · ${this.interval}，${this.bars.length} 根，左右拖动可连续加载历史）`, false);
       }).catch((error) => {
         console.error('[realtime-chart] focus-window-error', error);
-        this.focusTarget = 0;
         this.setFootLog('时间锚点定位失败: ' + (error.message || error), true);
       });
+    },
+    // 快照合并进历史窗口后，按锚点恢复视口：只重定位，不再改数据、也不清历史。
+    anchorView(timestamp) {
+      this.locateAfterReady(timestamp);
+      this.setFootLog(`已保留历史窗口并按 ${this.formatTime(timestamp)} 恢复视口（${this.interval}，共 ${this.bars.length} 根）`, false);
     },
 
     // 核心修复逻辑：在更新缩放模式时，强制遍历图表重置 y 轴锁定状态，并通知重绘
@@ -940,7 +958,12 @@ export default {
           this.pricePrecision = Number.isInteger(message.price_precision) ? message.price_precision : 8;
           this.serverTimeMs = Number(message.server_time) || this.serverTimeMs;
           this.serverTime = this.formatTime(message.server_time);
-          this.bars = this.normalizeBars(message.bars.map((bar) => this.toChartBar(bar)));
+          // 后端快照只有本地 book 的 200 根；已加载的历史窗口必须合并进来，否则每次 WS 重连
+          // 都会把 1000 根定位窗口整表打回 200 根（表现为“15m 历史只到最近的 200 根”）。
+          const barsKey = `${message.symbol}:${message.interval}`;
+          const previous = this.barsKey === barsKey ? this.bars : [];
+          this.bars = this.normalizeBars(previous.concat(message.bars.map((bar) => this.toChartBar(bar))));
+          this.barsKey = barsKey;
           this.chartGeneration += 1;
           this.pendingHistory = null;
           this.requestedHistory = new Set();
@@ -948,8 +971,13 @@ export default {
           this.liveTail = true;
           this.chart.applyNewData(this.bars);
           this.updateAxisMode();
+          // 一次性锚点在这里消费（不再由 focusOnTime 清零），避免“请求在飞、快照插队”把窗口吃掉。
+          const anchor = this.focusTarget || this.urlTime;
+          this.focusTarget = 0;
+          const keepHistory = previous.length > 0 && anchor && this.bars.some((bar) => bar.timestamp === anchor);
           if (this.drillTarget) this.openDrillWindow();
-          else if (this.focusTarget) this.focusOnTime();
+          else if (keepHistory) this.anchorView(anchor);
+          else if (anchor) this.focusOnTime(anchor);
           else {
             // No time anchor: the newest bar sits with a gap to the right edge, and the URL follows it.
             const lastBar = this.bars[this.bars.length - 1];
@@ -1105,6 +1133,7 @@ openDrillWindow() {
       .sort((a, b) => a.timestamp - b.timestamp);
     // Replace (like focusOnTime): no live snapshot tail, so right-edge paging walks newer 1s bars up to live.
     this.bars = history;
+    this.barsKey = `${this.symbol}:${this.interval}`;
     this.chartGeneration += 1;
     this.pendingHistory = null;
     this.requestedHistory = new Set();
