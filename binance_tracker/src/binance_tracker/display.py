@@ -1,7 +1,8 @@
-import sys
 import threading
 import time
 from datetime import datetime, timezone
+
+from .console_log import async_print
 
 
 class TerminalDisplay:
@@ -42,7 +43,9 @@ class TerminalDisplay:
         with self._lock:
             self._rows[symbol] = row
             if self.mode == "append":
-                print(row, flush=True)
+                # 非阻塞：本方法在事件循环里被调用，控制台被选中/暂停时同步 print
+                # 会冻住整条行情主流程（线上出现过 1277s 停摆）。
+                async_print(row)
             elif self.mode == "in_place":
                 now = time.monotonic()
                 if self.refresh_seconds == 0 or now - self._last_render >= self.refresh_seconds:
@@ -50,6 +53,4 @@ class TerminalDisplay:
                     self._last_render = now
 
     def _render(self) -> None:
-        output = "\033[H\033[2J" + "\n".join(self._rows.values())
-        sys.stdout.write(output + "\n")
-        sys.stdout.flush()
+        async_print("\033[H\033[2J" + "\n".join(self._rows.values()))

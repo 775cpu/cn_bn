@@ -226,6 +226,8 @@ export default {
         this.requestHistory(endTime, callback);
       } else if (type === 'backward') {
         // Right edge: page towards newer bars; once caught up with the live bar, WS updates take over.
+        this.setFootLog('DEBUG right-edge-callback', true);
+        this.__lastBail = 'edge-cb';
         const startTime = data?.timestamp ?? list[list.length - 1]?.timestamp;
         if (!Number.isFinite(startTime)) {
           callback([], false);
@@ -313,19 +315,43 @@ export default {
       // (more=true keeps the paging flag so a real user drag still triggers afterwards).
       if (this.locating) { callback([], true); return; }
       const requestKey = `${this.symbol}:${this.interval}:${endTime}`;
+      if (this.pendingHistory && Date.now() - (this.pendingHistory.startedAt || 0) > 10000) {
+        this.log('history-pending-expired', { requestKey });
+        this.requestedHistory.delete(this.pendingHistory.requestKey);
+        this.pendingHistory = null;
+      }
       if (this.pendingHistory || this.requestedHistory.has(requestKey)) {
         this.log('history-skip-duplicate', { requestKey });
         callback([], false);
         return;
       }
-      this.pendingHistory = { requestKey, callback, generation: this.chartGeneration };
+      const request = { requestKey, callback, generation: this.chartGeneration, startedAt: Date.now(), key: `${this.symbol}:${this.interval}` };
+      this.pendingHistory = request;
       this.requestedHistory.add(requestKey);
+      // 无论回调走哪条分支，8s 后一定释放这个"在飞"标志，杜绝永久锁死
+      setTimeout(() => {
+        if (this.pendingHistory === request) {
+          this.pendingHistory = null;
+          this.log('pending-timeout', { requestKey });
+        }
+      }, 8000);
       const expression = `chart_history(p,symbol='${this.symbol}',interval='${this.interval}',end_time=${endTime},limit=100)`;
       const url = `/r=${encodeURIComponent(expression)}`;
       this.log('history-rpc-request', { url, auto });
       fetch(url).then((response) => response.json().then((data) => ({ response, data }))).then(({ response, data }) => {
         if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
-        if (!this.pendingHistory || this.pendingHistory.generation !== this.chartGeneration) return;
+        // 图表的“加载中”状态只有这次回调能解除。请求在途期间若被 focus/切周期顶掉
+        // （chartGeneration 变了、pendingHistory 被重置），也必须回调一次，
+        // 否则左翻页会永久停住（1m 切周期后不再加载就是这个）。
+        // 同上：只按标的/周期判定过期，避免 chartGeneration 抖动把有效响应丢掉
+        if (this.pendingHistory !== request || `${this.symbol}:${this.interval}` !== request.key) {
+          if (this.pendingHistory === request) this.pendingHistory = null;
+          this.log('history-stale-response', { endTime, symbol: this.symbol, interval: this.interval, requestKey: request.key });
+          // 同上：过期响应未应用，放回 requestKey，允许同一 endTime 重试
+          this.requestedHistory.delete(requestKey);
+          callback([], true);
+          return;
+        }
         const step = this.intervalStep();
         const existing = new Set(this.chart.getDataList().map((bar) => bar.timestamp));
         const history = data.bars.map((bar) => this.toChartBar(bar)).filter((bar) => Number.isFinite(bar.timestamp) && bar.timestamp < endTime && !existing.has(bar.timestamp)).sort((a, b) => a.timestamp - b.timestamp);
@@ -348,57 +374,97 @@ export default {
         this.log('history-applied', { bars: history.length, more, oldest: history[0]?.timestamp });
       }).catch((error) => {
         this.log('history-rpc-error', { error: error.message || String(error) });
-        if (this.pendingHistory?.generation === this.chartGeneration) {
-          const pendingCallback = this.pendingHistory.callback;
-          this.pendingHistory = null;
-          pendingCallback([], true);
-          if (this.historyRetryCount < 3) {
-            this.historyRetryCount += 1;
-            clearTimeout(this.historyRetryTimer);
-            this.historyRetryTimer = setTimeout(() => {
-              this.historyRetryTimer = null;
-              const firstBar = this.chart.getDataList()[0];
-              const visible = this.chart.getVisibleRange();
-              if (visible?.from === 0 && firstBar) this.requestHistory(firstBar.timestamp, pendingCallback);
-            }, 1500);
-          }
+        if (this.pendingHistory === request) this.pendingHistory = null;
+        this.requestedHistory.delete(requestKey);
+        callback([], true);
+        if (request.generation === this.chartGeneration && this.historyRetryCount < 3) {
+          this.historyRetryCount += 1;
+          clearTimeout(this.historyRetryTimer);
+          this.historyRetryTimer = setTimeout(() => {
+            this.historyRetryTimer = null;
+            const firstBar = this.chart.getDataList()[0];
+            const visible = this.chart.getVisibleRange();
+            if (visible?.from === 0 && firstBar) this.requestHistory(firstBar.timestamp, callback);
+          }, 1500);
         }
       });
     },
     requestNewerHistory(startTime, callback) {
       // Skip edge-triggered paging while a programmatic locate (focus/drill) is still landing.
-      if (this.locating || this.appendingNewer) { callback([], true); return; }
-      // Live mode: new buckets arrive over WS; never page REST at the live right edge.
-      if (this.liveTail) { callback([], false); return; }
+      if (this.locating || this.appendingNewer) { this.__lastBail = `locating(${this.locating}/${this.appendingNewer})`; callback([], true); return; }
+      // 只在“已加载的最后一根确实贴着实时”时才停 REST 翻页。不能只看 liveTail 标志：
+      // 它可能被 WS 快照/切周期置成 true，而数据其实还停在多年前的历史窗口里，
+      // 那样右翻页会永久停住（URL 跳到 2021 日线后往右滑不动就是这个）。
       const step = this.intervalStep() || 32 * 86400000;
       const list = this.chart.getDataList();
       const last = list[list.length - 1];
-      // Newest loaded bar already is (or past) the current forming bucket: live WS updates take over.
-      if (last && this.serverTimeMs && last.timestamp + step > this.serverTimeMs) {
-        this.liveTail = true;
+      if (!last || (this.serverTimeMs && last.timestamp + step > this.serverTimeMs)) {
+        this.__lastBail = `tail(${last && last.timestamp}/${step}/${this.serverTimeMs})`;
+        if (last) this.liveTail = true;
         callback([], false);
         return;
       }
+      this.__lastBail = `proceed(${startTime}/${last.timestamp})`;
+      this.liveTail = false;
       const requestKey = `newer:${this.symbol}:${this.interval}:${startTime}`;
-      if (this.pendingHistory || this.requestedHistory.has(requestKey)) {
+      // 兜底：任何路径漏清 pendingHistory 都不能变成永久锁死，超过 10s 直接作废重发
+      if (this.pendingHistory && Date.now() - (this.pendingHistory.startedAt || 0) > 10000) {
+        this.log('history-pending-expired', { startTime });
+        this.requestedHistory.delete(this.pendingHistory.requestKey);
+        this.pendingHistory = null;
+      }
+      // 只在“该 requestKey 自己还在飞”或“已经请求过”时跳过；不再看全局单例 pendingHistory，
+      // 否则快照/重连清空它之后，这一边界会被永久判重（实测 hit=false 却一直 dup）。
+      if ((this.inflight && this.inflight.size > 0) || this.requestedHistory.has(requestKey)) {
+        this.__lastBail = `dup(inflight=${this.inflight ? this.inflight.size : 0},hit=${this.requestedHistory.has(requestKey)})`;
         this.log('history-skip-duplicate', { requestKey });
         callback([], true); // keep backwardMore=true so the next drag retries
         return;
       }
-      this.pendingHistory = { requestKey, callback, generation: this.chartGeneration };
+      const request = { requestKey, callback, generation: this.chartGeneration, startedAt: Date.now(), key: `${this.symbol}:${this.interval}` };
+      this.pendingHistory = request;
+      // 以 requestKey 记账：全局单例 pendingHistory 会被快照/重连清空或覆盖，
+      // 用它判过期会把已经拿到的有效响应整页丢弃（实测 logs: NEWER stale pend=true key=同值）。
+      if (!this.inflight) this.inflight = new Map();
+      this.inflight.set(requestKey, request);
       this.requestedHistory.add(requestKey);
-      // First bucket after the newest loaded bar; Binance may return the bucket containing it, filtered client-side.
+      // 无论回调走哪条分支，8s 后一定释放，杜绝永久锁死
+      setTimeout(() => {
+        if (this.inflight && this.inflight.get(requestKey) === request) {
+          this.inflight.delete(requestKey);
+          if (this.pendingHistory === request) this.pendingHistory = null;
+          this.log('pending-timeout', { requestKey });
+        }
+      }, 8000);
       const expression = `chart_history(p,symbol='${this.symbol}',interval='${this.interval}',start_time=${startTime + step},limit=500)`;
       const url = `/r=${encodeURIComponent(expression)}`;
       this.log('newer-rpc-request', { url });
+      this.__lastBail = `fetch(${startTime})`;
       fetch(url).then((response) => response.json().then((data) => ({ response, data }))).then(({ response, data }) => {
         if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
-        if (!this.pendingHistory || this.pendingHistory.generation !== this.chartGeneration) return;
+        // 同左翻页：过期也必须回调一次解除图表的加载态，否则右翻页也会永久停住
+        // 只按“标的/周期是否变了”判定过期：chartGeneration 会因滚动同步 URL、重新定位而自增，
+        // 用它判定会把刚返回的这一页全部误判成过期丢弃（表现为请求 200 但数据永不追加）。
+        // 只认“这个 requestKey 是否还在飞” + “标的/周期是否变了”。不再比较全局 pendingHistory，
+        // 它会因快照/重连被清空，导致有效响应被判过期、整页丢弃。
+        const stillMine = this.inflight && this.inflight.get(requestKey) === request;
+        this.inflight && this.inflight.delete(requestKey);
+        if (!stillMine || `${this.symbol}:${this.interval}` !== request.key) {
+          if (this.pendingHistory === request) this.pendingHistory = null;
+          this.log('newer-stale-response', { startTime, symbol: this.symbol, interval: this.interval, requestKey: request.key });
+          this.diagLog(`NEWER stale stillMine=${stillMine} key=${request.key} now=${this.symbol}:${this.interval}`);
+          // 过期响应没被应用：必须把这个 requestKey 放回去，否则下次拖到同一边界会被
+          // 去重逻辑跳过，表现为“怎么拖都不再发请求”的永久停住。
+          this.requestedHistory.delete(requestKey);
+          callback([], true);
+          return;
+        }
         const existing = new Set(this.chart.getDataList().map((bar) => bar.timestamp));
         const newer = (data.bars || [])
           .map((bar) => this.toChartBar(bar))
           .filter((bar) => Number.isFinite(bar.timestamp) && bar.timestamp > startTime && !existing.has(bar.timestamp))
           .sort((a, b) => a.timestamp - b.timestamp);
+        this.diagLog(`NEWER startTime=${startTime} resp=${(data.bars || []).length} newer=${newer.length} existing=${existing.size} firstResp=${(data.bars || [])[0] && (data.bars || [])[0].open_time}`);
         const newest = newer[newer.length - 1]?.timestamp ?? startTime;
         // Caught up when the page is short or the newest fetched bucket covers the server clock.
         const caughtUp = newer.length < 500 || (this.serverTimeMs > 0 && newest + step > this.serverTimeMs);
@@ -409,6 +475,8 @@ export default {
           this.bars = Array.from(merged.values()).sort((a, b) => a.timestamp - b.timestamp);
         }
         if (caughtUp) this.liveTail = true;
+        this.__lastBail = `applied(${newer.length},caughtUp=${caughtUp})`;
+        this.diagLog(`NEWER applied=${newer.length} caughtUp=${caughtUp} barsBefore=${this.bars.length}`);
         const appendGen = this.chartGeneration;
         // addData() re-enters this edge callback synchronously while appending; appendingNewer
         // answers the re-entry with an empty page so one user drag cannot chain-load pages.
@@ -437,11 +505,10 @@ export default {
         this.log('newer-applied', { bars: newer.length, more: !caughtUp, newest });
       }).catch((error) => {
         this.log('newer-rpc-error', { error: error.message || String(error) });
-        if (this.pendingHistory?.generation === this.chartGeneration) {
-          const pendingCallback = this.pendingHistory.callback;
-          this.pendingHistory = null;
-          pendingCallback([], true);
-        }
+        this.diagLog(`NEWER error=${error.message || error}`);
+        if (this.pendingHistory === request) this.pendingHistory = null;
+        this.requestedHistory.delete(requestKey);
+        callback([], true);
       });
     },
     openTickerPanel() {
@@ -728,6 +795,14 @@ export default {
         this.crosshairBar = anchorBar;
       };
       fallback = setTimeout(doLocate, 500);
+      // 看门狗：doLocate 若因异常/数据未就绪没跑到，locating 会永久为 true，
+      // 之后所有翻页都会被静默跳过（表现为"怎么拖都不加载"）。
+      setTimeout(() => {
+        if (this.locating) {
+          this.locating = false;
+          this.log('locate-watchdog', { timestamp });
+        }
+      }, 2000);
       this.chart.subscribeAction(ActionType.OnDataReady, doLocate);
     },
     focusOnTime(target = this.focusTarget) {
@@ -772,8 +847,10 @@ export default {
         // Must be set BEFORE applyNewData: its edge paging callbacks fire synchronously inside the call.
         this.locating = true;
         this.chart.applyNewData(this.bars);
+        this.releasePagingLimits();
         this.updateAxisMode();
         this.locateAfterReady(timestamp);
+        setTimeout(() => this.ensurePagingEdge(), 700);
         // focusTarget 已在 snapshot 到达时消费，这里不再清零（否则并发快照会吃掉窗口）。
         this.setFootLog(`已定位到 ${this.formatTime(timestamp)}（URL time 锚点 · ${this.interval}，${this.bars.length} 根，左右拖动可连续加载历史）`, false);
       }).catch((error) => {
@@ -785,6 +862,34 @@ export default {
     anchorView(timestamp) {
       this.locateAfterReady(timestamp);
       this.setFootLog(`已保留历史窗口并按 ${this.formatTime(timestamp)} 恢复视口（${this.interval}，共 ${this.bars.length} 根）`, false);
+    },
+    // klinecharts 的 _forwardMore/_backwardMore 只在 ChartStore 构造时置 true：任何一次
+    // callback([], false) 都会把那个方向永久关掉，换数据集（applyNewData）也不会恢复，
+    // 因为库没有公开的重置 API。所以每次换完数据集都显式放开，否则「URL 锚点窗口」之后
+    // 永远无法往实时方向翻页（表现为往右滑毫无反应、一个请求都不发）。
+    // 排障留痕（不再写文件，也不刷底栏）
+    diagLog() {
+    },
+    releasePagingLimits() {
+      const store = this.chart && this.chart._chartStore;
+      if (!store) return;
+      store._forwardMore = true;
+      store._backwardMore = true;
+      store._loading = false;
+    },
+    // 视图正好停在数据末端时，klinecharts 不会再产生"可见区间变化"，右边缘翻页回调也就永远
+    // 不会再触发（往右拖不出变化）。这里把视图向历史方向让出几根，保证下一次拖动一定有区间变化。
+    ensurePagingEdge() {
+      if (!this.chart) return;
+      const total = this.chart.getDataList().length;
+      const range = this.chart.getVisibleRange && this.chart.getVisibleRange();
+      if (!range || total < 8) return;
+      if (range.to >= total - 1) {
+        this.chart.scrollToDataIndex(total - 4, 0);
+        this.__lastBail = `nudge(to=${range.to},total=${total})`;
+      } else {
+        this.__lastBail = `edge-ok(to=${range.to},total=${total})`;
+      }
     },
 
     // 核心修复逻辑：在更新缩放模式时，强制遍历图表重置 y 轴锁定状态，并通知重绘
@@ -962,14 +1067,22 @@ export default {
           // 都会把 1000 根定位窗口整表打回 200 根（表现为“15m 历史只到最近的 200 根”）。
           const barsKey = `${message.symbol}:${message.interval}`;
           const previous = this.barsKey === barsKey ? this.bars : [];
-          this.bars = this.normalizeBars(previous.concat(message.bars.map((bar) => this.toChartBar(bar))));
+          const liveBars = message.bars.map((bar) => this.toChartBar(bar));
+          const step = this.intervalStep() || 0;
+          const lastLoaded = previous[previous.length - 1]?.timestamp;
+          const firstLive = liveBars[0]?.timestamp;
+          // 只有快照与已加载窗口“接着”时才合并：URL 锚点窗口（如 2021 日线）离实时很远，
+          // 硬合并会在中间留下几年的空白带，还会把 liveTail 误置为 true，右翻页永久停住。
+          const contiguous = !previous.length || !step || (Number.isFinite(firstLive) && firstLive <= lastLoaded + step * 2);
+          this.bars = contiguous ? this.normalizeBars(previous.concat(liveBars)) : previous;
           this.barsKey = barsKey;
           this.chartGeneration += 1;
           this.pendingHistory = null;
           this.requestedHistory = new Set();
           this.historyExhausted = false;
-          this.liveTail = true;
+          this.liveTail = contiguous && liveBars.length > 0;
           this.chart.applyNewData(this.bars);
+          this.releasePagingLimits();
           this.updateAxisMode();
           // 一次性锚点在这里消费（不再由 focusOnTime 清零），避免“请求在飞、快照插队”把窗口吃掉。
           const anchor = this.focusTarget || this.urlTime;
@@ -1142,6 +1255,7 @@ openDrillWindow() {
     // Must be set BEFORE applyNewData: its edge paging callbacks fire synchronously inside the call.
     this.locating = true;
     this.chart.applyNewData(this.bars);
+    this.releasePagingLimits();
     this.updateAxisMode();
     this.locateAfterReady(target.timestamp);
     this.drillTarget = null;

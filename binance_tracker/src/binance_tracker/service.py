@@ -1,5 +1,6 @@
 import asyncio
 import json
+from collections import deque
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 import logging
@@ -13,6 +14,7 @@ from .client import BinanceClient
 from .config import INTERVAL_MS, Settings
 from .logging_setup import setup_symbol_mismatch_logging
 from .display import TerminalDisplay
+from .console_log import async_print
 
 app_log = logging.getLogger("app")
 mismatch_log = logging.getLogger("mismatch")
@@ -44,6 +46,66 @@ def normalize_symbol(symbol) -> str:
     ):
         raise ValueError(f"invalid symbol: {symbol!r}")
     return normalized
+
+
+class ChartSender:
+    """单个图表 WS 客户端的非阻塞发送器（一客户端一条后台线程）。
+
+    主循环（_notify_chart -> _chart_send）只调用 submit()：一次加锁 + 一次
+    Event.set()，永远不会因为浏览器不读 socket 而阻塞。真正的 sendall 发生在
+    这条专属线程里：
+      - 推送帧（update）：可丢弃，只保留最新一帧，新的直接覆盖旧的；
+      - 关键帧（snapshot / error / pong）：按序排队，最多缓存 8 条。
+    客户端卡死（标签页挂起/半开连接/发送缓冲打满）时最多丢掉中间几次刷新，
+    恢复后靠下一次推送或重连快照自愈，绝不会把行情主流程拖住。
+    """
+
+    def __init__(self, send):
+        self._send = send
+        self._lock = threading.Lock()
+        self._latest = None
+        self._critical = deque(maxlen=8)
+        self._wake = threading.Event()
+        self._quit = False
+        self._thread = threading.Thread(target=self._run, name='chart-send', daemon=True)
+        self._thread.start()
+
+    def submit(self, text: str, critical: bool = False) -> None:
+        with self._lock:
+            if self._quit:
+                return
+            if critical:
+                self._critical.append(text)
+            else:
+                self._latest = text
+        self._wake.set()
+
+    def close(self) -> None:
+        with self._lock:
+            self._quit = True
+            self._latest = None
+            self._critical.clear()
+        self._wake.set()
+
+    def _run(self) -> None:
+        while True:
+            self._wake.wait()
+            with self._lock:
+                if self._quit:
+                    return
+                pending = list(self._critical)
+                self._critical.clear()
+                if self._latest is not None:
+                    pending.append(self._latest)
+                    self._latest = None
+                self._wake.clear()
+            for text in pending:
+                try:
+                    self._send(text)
+                except (ConnectionError, OSError, ValueError):
+                    # 连接已废：丢弃后续帧，由接收侧/上层连接回收
+                    self.close()
+                    return
 
 
 class BinanceTracker:
@@ -103,12 +165,13 @@ class BinanceTracker:
             raise KeyError(interval)
         return self.books[symbol].snapshot(interval, count)
 
-    def _chart_send(self, connection, message: dict) -> None:
-        try:
-            connection.send(json.dumps(message, ensure_ascii=False))
-        except (ConnectionError, OSError):
-            with self._chart_clients_lock:
-                self._chart_clients.discard(connection)
+    def _chart_send(self, connection, message: dict, critical: bool = False) -> None:
+        """投递给该客户端的发送线程，绝不在这里阻塞（调用方可能是事件循环）。"""
+        sender = getattr(connection, "chart_sender", None)
+        if sender is None:
+            # 还没挂发送器（极端早期/异常路径）：直接丢弃，不冒阻塞主循环的风险
+            return
+        sender.submit(json.dumps(message, ensure_ascii=False), critical=critical)
 
     def _chart_snapshot(self, symbol: str, interval: str, count: int = 200) -> dict:
         return {"type": "snapshot", "symbol": symbol, "interval": interval,
@@ -127,11 +190,14 @@ class BinanceTracker:
         if interval not in self.settings.intervals:
             interval = self.settings.intervals[0]
         connection.chart_subscription = (symbol, interval)
+        # 所有发送都走这个客户端的专属发送线程：事件循环只投递，不做 sendall
+        sender = ChartSender(connection.send)
+        connection.chart_sender = sender
         with self._chart_clients_lock:
             self._chart_clients.add(connection)
         try:
             if symbol:
-                self._chart_send(connection, self._chart_snapshot(symbol, interval))
+                self._chart_send(connection, self._chart_snapshot(symbol, interval), critical=True)
             while True:
                 raw = connection.receive()
                 if raw is None:
@@ -141,17 +207,18 @@ class BinanceTracker:
                     symbol = str(message.get("symbol", symbol)).upper()
                     interval = str(message.get("interval", interval))
                     if symbol not in self.books or interval not in self.settings.intervals:
-                        self._chart_send(connection, {"type": "error", "message": "无效的 symbol 或周期"})
+                        self._chart_send(connection, {"type": "error", "message": "无效的 symbol 或周期"}, critical=True)
                         continue
                     connection.chart_subscription = (symbol, interval)
-                    self._chart_send(connection, self._chart_snapshot(symbol, interval))
+                    self._chart_send(connection, self._chart_snapshot(symbol, interval), critical=True)
                 elif message.get("type") == "ping":
-                    self._chart_send(connection, {"type": "pong", "sent_at": message.get("sent_at"), "server_time": int(time.time() * 1000)})
+                    self._chart_send(connection, {"type": "pong", "sent_at": message.get("sent_at"), "server_time": int(time.time() * 1000)}, critical=True)
         except (ConnectionError, OSError, ValueError):
             pass
         finally:
             with self._chart_clients_lock:
                 self._chart_clients.discard(connection)
+            sender.close()
 
     def _notify_chart(self, symbol: str) -> None:
         with self._chart_clients_lock:
@@ -174,21 +241,23 @@ class BinanceTracker:
         try:
             await self._client.__aenter__()
             self._stop.clear()
-            print(f"[启动] symbols={','.join(sorted(self._symbols))}", flush=True)
-            print(f"[启动] network_mode={self.settings.network_mode} ssl_verify={self.settings.verify_ssl}", flush=True)
+            # 全部走 async_print：start() 跑在事件循环里，控制台被选中/暂停时同步 print
+            # 会把主循环冻死（线上出现过 tick_seconds=1277 的整段停摆）。
+            async_print(f"[启动] symbols={','.join(sorted(self._symbols))}")
+            async_print(f"[启动] network_mode={self.settings.network_mode} ssl_verify={self.settings.verify_ssl}")
             if self._client.rest_ips or self._client.ws_ips:
-                print(f"[网络] 正在测速 REST={len(self._client.rest_ips)} 个 IP, WS={len(self._client.ws_ips)} 个 IP ...", flush=True)
+                async_print(f"[网络] 正在测速 REST={len(self._client.rest_ips)} 个 IP, WS={len(self._client.ws_ips)} 个 IP ...")
                 await self._client.select_best_ip()
-                print(f"[网络] 当前 REST={self._client.current_rest_ip or 'domain'} WS={self._client.current_ws_ip or 'domain'}", flush=True)
+                async_print(f"[网络] 当前 REST={self._client.current_rest_ip or 'domain'} WS={self._client.current_ws_ip or 'domain'}")
             else:
-                print("[网络] 使用域名直连", flush=True)
+                async_print("[网络] 使用域名直连")
             await self._load_price_precisions()
             await self._load_exchange_info()
             await self._refresh_ticker24h()
             self._tasks = [asyncio.create_task(self._stream_loop()), asyncio.create_task(self._clock_loop()), asyncio.create_task(self._ip_selection_loop())]
             await asyncio.gather(*(self._check_mismatch_symbol(symbol) for symbol in tuple(self._symbols)))
             self._tasks.append(asyncio.create_task(self._mismatch_loop()))
-            print("[启动] 初始校准完成，正在接收实时数据", flush=True)
+            async_print("[启动] 初始校准完成，正在接收实时数据")
         except Exception:
             await self._client.__aexit__(None, None, None)
             self._client = None

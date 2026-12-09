@@ -2,13 +2,24 @@ import argparse
 import asyncio
 import logging
 import json
+import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 from .config import Settings
 from .logging_setup import setup_logging
 from .service import BinanceTracker, normalize_symbol
-import rpc
-import X  # RPC: r=X.klines(symbol='BTCUSDT')
+from .console_log import async_print
+from .hard_exit import install_hard_interrupt
+
+# RPC/HTTP 服务复用上游多通道库 multi_mqtt 的 server_http（本地 rpc.py 已彻底废弃）。
+# 该库是若干独立顶层模块（server_http / rpc_executor / rpc_config），需要把目录加进
+# sys.path；允许用环境变量 MULTI_MQTT_DIR 覆盖，不把机器路径写死在代码里。
+_MULTI_MQTT_DIR = os.environ.get('MULTI_MQTT_DIR') or r'C:\test\github\multi_mqtt'
+if _MULTI_MQTT_DIR not in sys.path:
+    sys.path.insert(0, _MULTI_MQTT_DIR)
+import server_http
+# import X  # RPC: r=X.klines(symbol='BTCUSDT')
 
 def chart_page(response, symbol=None, interval=None, time=None):
     symbol = str(symbol or next(iter(tracker.subscribed_symbols), "BTCUSDT")).upper()
@@ -29,6 +40,8 @@ def chart_page(response, symbol=None, interval=None, time=None):
     ticker_data = tracker.get_ticker24h()
     page = page.replace("</head>", f"<script>window.__SYMBOLS__={json.dumps(sorted(tracker.subscribed_symbols))};window.__INTERVALS__={json.dumps(list(tracker.settings.intervals))};window.__INITIAL_SYMBOL__={json.dumps(symbol)};window.__INITIAL_INTERVAL__={json.dumps(interval)};window.__INITIAL_TIME__={initial_time};window.__TICKERS__={json.dumps(ticker_data['tickers'], ensure_ascii=False)};window.__TICKER_TIME__={ticker_data['time']};</script></head>")
     response.set_header("Content-Type", "text/html; charset=utf-8")
+    # 每次请求都读盘重发，禁止浏览器启发式缓存，否则前端重新构建后刷新拿到的仍是旧页面
+    response.set_header("Cache-Control", "no-store, must-revalidate")
     response.set_data(page)
 
 def chart_history(response, symbol, interval, end_time=0, limit=100, start_time=0):
@@ -218,14 +231,28 @@ async def run(args: argparse.Namespace) -> None:
     tracker = BinanceTracker(settings)
     tracker.add_symbols(*settings.symbols)
     logging.getLogger("app").info("starting tracker symbols=%s", sorted(tracker.subscribed_symbols))
-    #此时的 tracker._loop 还是None
-    rpc_server=__import__('rpc').start_rpc_server(port=args.port, key='', globals=globals(), locals=locals(), redirect_root='/chart_page(p)', websocket_handlers={'/chart-ws': tracker.chart_websocket})
-    
+    # 命名空间直接用 main 模块的 globals：tracker/rpc_server 已 global 声明，chart_page /
+    # chart_history 等也都是模块级函数，RPC 里可直接引用（multi_mqtt 的执行器只认 globals，
+    # 不再有 locals 参数，任何只存在于 run() 局部的名字 RPC 里都看不到）。
+    # rpc_timeout：单条 RPC 的等待上限，主循环被冻死或代码卡住时请求线程到点返回 500，
+    # 而不是永久挂死；取 60s 是为了容下 chart_history(内层 20s 超时) 与 chart_drill_extreme。
+    # persist_aliases=False：别名不落盘，避免改写上游库目录里的 multi_mqtt/rpc.json。
+    # log_sink=async_print：访问日志进后台线程，控制台被选中/暂停时不再阻塞请求线程。
+    rpc_server = server_http.start_rpc_server(
+        port=args.port, key='', globals=globals(),
+        redirect_root='/chart_page(p)',
+        websocket_handlers={'/chart-ws': tracker.chart_websocket},
+        log_sink=async_print, persist_aliases=False, rpc_timeout=60,
+    )
+
     try:
         await tracker.start()
     except Exception as exc:
         print(f"[启动失败] {type(exc).__name__}: {exc}", flush=True)
         raise
+    # 执行器不再自动扫描 tracker._loop：要等 tracker.start() 建好 aiohttp 会话后回填，
+    # 否则 RPC 里的顶层 await 会在 worker 线程新建 event loop，跨 loop 操作直接报错。
+    rpc_server.rpc_config['executor'].main_loop = tracker._loop
     try:
         await asyncio.Event().wait()
     finally:
@@ -243,6 +270,8 @@ def main() -> None:
     parser.add_argument("--insecure", action="store_true", help="指定 IP 直连时关闭 TLS 证书校验")
     parser.add_argument("--network-mode", choices=("direct", "domain", "proxy"), help="网络模式，默认读取配置")
     parser.add_argument("--port", "-p", type=int, default=9900, help="RPC/HTTP 服务端口，默认 9900")
+    # Ctrl+C 看门狗：主线程卡在 sendall/控制台写等 C 调用里时也能保证退出
+    install_hard_interrupt(grace=3.0)
     asyncio.run(run(parser.parse_args()))
 
 if __name__ == "__main__":
